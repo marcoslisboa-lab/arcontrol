@@ -508,7 +508,7 @@
   // CONFIGURAÇÃO DO FIREBASE REALTIME DATABASE (LICENCIAMENTO POR DISPOSITIVO)
   // =========================================================================
   const FIREBASE_DB_URL = "https://marcos-tce-default-rtdb.firebaseio.com";
-  const LIC_PATH = "licencas/ARCONTROL";
+  const LIC_PATH = "licencas";
 
   const DEV_ID_KEY = "arcontrol_device_id_v1";
   const LIC_SAVED_KEY = "arcontrol_licenca_ativa_v1";
@@ -889,17 +889,11 @@
     const det = document.getElementById('btu-detalhe').textContent;
     const val = document.getElementById('btu-valor').value;
 
-    let msg = `Olá ${cli}! Segue o dimensionamento técnico realizado pela *${config.nome}*:
-
-` +
-              `❄️ *Aparelho Recomendado:* Split Inverter ${btu}
-` +
-              `📐 *Base:* ${det}
-`;
-    if (val) msg += `💰 *Investimento Instalação Padrão:* R$ ${parseFloat(val).toFixed(2).replace('.', ',')}
-`;
-    msg += `
-Qualquer dúvida fico à disposição!`;
+    let msg = `Olá ${cli}! Segue o dimensionamento técnico realizado pela *${config.nome}*:\n\n` +
+              `❄️ *Aparelho Recomendado:* Split Inverter ${btu}\n` +
+              `📐 *Base:* ${det}\n`;
+    if (val) msg += `💰 *Investimento Instalação Padrão:* R$ ${parseFloat(val).toFixed(2).replace('.', ',')}\n`;
+    msg += `\nQualquer dúvida fico à disposição!`;
 
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
   }
@@ -985,16 +979,10 @@ Qualquer dúvida fico à disposição!`;
     const cli = document.getElementById('ld-cliente').value.trim() || 'Cliente';
     const equip = document.getElementById('ld-equip').value.trim() || 'Ar-condicionado';
     const serv = document.getElementById('ld-servico').value;
-    const msg = `Olá ${cli}! Concluímos o atendimento técnico pela *${config.nome}*:
-
-` +
-                `❄️ *Equipamento:* ${equip}
-` +
-                `🛠️ *Serviço:* ${serv}
-` +
-                `✅ *Status:* Testado e operando dentro dos parâmetros normais.
-
-` +
+    const msg = `Olá ${cli}! Concluímos o atendimento técnico pela *${config.nome}*:\n\n` +
+                `❄️ *Equipamento:* ${equip}\n` +
+                `🛠️ *Serviço:* ${serv}\n` +
+                `✅ *Status:* Testado e operando dentro dos parâmetros normais.\n\n` +
                 `Estou enviando o Laudo Técnico em PDF com as fotos do antes e depois logo abaixo!`;
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
   }
