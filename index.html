@@ -32,10 +32,11 @@
       position: fixed; inset: 0; z-index: 9999;
       background: linear-gradient(145deg, #e0f2fe 0%, #38bdf8 55%, #0284c7 100%);
       display: flex; align-items: center; justify-content: center; padding: 20px;
+      overflow-y: auto;
     }
     .lock-card {
       background: #fff; border-radius: 20px; max-width: 400px; width: 100%;
-      padding: 28px 22px; text-align: center; box-shadow: 0 20px 40px rgba(2, 132, 199, 0.25);
+      padding: 26px 20px; text-align: center; box-shadow: 0 20px 40px rgba(2, 132, 199, 0.25);
       border: 1px solid #bae6fd;
     }
     .lock-logo {
@@ -47,17 +48,45 @@
     }
     .lock-logo img { width: 100%; height: 100%; object-fit: contain; }
     .lock-title { font-size: 22px; font-weight: 800; color: var(--navy); }
-    .lock-sub { font-size: 13px; color: var(--muted); margin: 6px 0 18px; line-height: 1.4; }
+    .lock-sub { font-size: 13px; color: var(--muted); margin: 6px 0 16px; line-height: 1.4; }
     .lock-input {
       width: 100%; padding: 13px; border: 2px solid #bae6fd; border-radius: 12px;
       font-size: 16px; font-weight: 700; text-align: center; text-transform: uppercase;
-      letter-spacing: 1px; margin-bottom: 12px; outline: none; background: #f0f9ff;
+      letter-spacing: 1px; margin-bottom: 10px; outline: none; background: #f0f9ff;
     }
     .lock-input:focus { border-color: var(--primary); background: #fff; }
     .lock-msg { font-size: 12px; margin-top: 10px; min-height: 18px; font-weight: 600; }
     .lock-device {
-      margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border);
+      margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border);
       font-size: 11px; color: var(--muted);
+    }
+
+    /* FAIXA DE CONTAGEM REGRESSIVA DO TESTE (ÚLTIMOS 5 DIAS) */
+    #trial-banner {
+      display: none;
+      background: linear-gradient(90deg, #fef3c7 0%, #fde68a 100%);
+      border-bottom: 1px solid #f59e0b;
+      color: #78350f;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    #trial-banner.show { display: flex; }
+    .trial-btn {
+      background: #d97706;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25);
     }
 
     /* Header */
@@ -142,6 +171,21 @@
     .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
     .btn-danger { background: #fee2e2; color: var(--danger); }
     .btn-sm { padding: 7px 11px; font-size: 12px; width: auto; margin-top: 0; border-radius: 8px; }
+
+    /* Cards de Planos de Pagamento */
+    .plan-box {
+      border: 1.5px solid #bae6fd; border-radius: 12px; padding: 12px; margin-top: 10px;
+      background: #f8fafc; text-align: left;
+    }
+    .plan-box.destaque {
+      border-color: #16a34a; background: #f0fdf4;
+    }
+    .plan-tag {
+      display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase;
+      background: #16a34a; color: #fff; padding: 2px 7px; border-radius: 6px; margin-bottom: 4px;
+    }
+    .plan-price { font-size: 18px; font-weight: 800; color: var(--text); }
+    .plan-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
     /* KPI / Radar */
     .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
@@ -237,6 +281,17 @@
     <input type="text" id="lic-input" class="lock-input" placeholder="EX: AR-TESTE-01" />
     <button class="btn btn-primary" id="btn-ativar" onclick="ativarLicenca()">🔓 Liberar Acesso</button>
     <div id="lic-msg" class="lock-msg"></div>
+
+    <!-- BLOCO DE PAGAMENTO EXIBIDO QUANDO O TESTE EXPIRA -->
+    <div id="lock-pay-box" style="display:none; margin-top:14px; padding-top:12px; border-top:1px solid var(--border); text-align:left;">
+      <div style="font-size:12px; font-weight:700; color:var(--navy); text-align:center; margin-bottom:6px;">
+        Deseja liberar sua licença definitiva agora?
+      </div>
+      <button class="btn btn-success btn-sm" style="width:100%; padding:10px;" onclick="abrirModalPagamento()">
+        💳 Ver Opções de Ativação (À Vista ou 2x)
+      </button>
+    </div>
+
     <div class="lock-device">
       ID deste dispositivo: <strong id="lbl-device-id">---</strong>
     </div>
@@ -253,6 +308,12 @@
   </div>
   <button class="btn-config" onclick="abrirConfig()">⚙️ Meus Dados</button>
 </header>
+
+<!-- FAIXA DE AVISO NOS ÚLTIMOS 5 DIAS DO TESTE -->
+<div id="trial-banner">
+  <span id="trial-banner-txt">⏳ Período de teste: faltam X dias.</span>
+  <button class="trial-btn" onclick="abrirModalPagamento()">Ativar Definitivo</button>
+</div>
 
 <main>
   <!-- ABA 1: RADAR PREVENTIVO & CLIENTES -->
@@ -522,7 +583,38 @@
     <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border); font-size:12px; color:var(--muted);">
       <div><strong>Licença Ativa:</strong> <span id="info-lic-chave">---</span></div>
       <div><strong>Dispositivo Vinculado:</strong> <span id="info-lic-dev">---</span></div>
+      <div id="info-lic-validade" style="margin-top:2px;"></div>
       <button class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="trocarChaveLocal()">🔑 Desvincular Chave neste Aparelho</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE ATIVAÇÃO DEFINITIVA / PAGAMENTO -->
+<div class="modal-backdrop" id="modal-pagamento" style="z-index: 10000;">
+  <div class="modal-box">
+    <div class="card-title">
+      <span>🔓 Ativar Licença Definitiva</span>
+      <button class="btn-sm btn-danger" onclick="fecharModal('modal-pagamento')">✕</button>
+    </div>
+    <p style="font-size:13px; color:var(--muted); line-height:1.45;">
+      Libere o uso ilimitado do aplicativo exclusivo <strong>POLACO</strong> no seu aparelho, sem mensalidades, mantendo todos os seus clientes e fichas já cadastrados:
+    </p>
+
+    <div class="plan-box destaque">
+      <span class="plan-tag">Melhor Opção • Economize R$ 50</span>
+      <div class="plan-price">R$ 250,00 <span style="font-size:13px; font-weight:600; color:#166534;">à vista no PIX</span></div>
+      <div class="plan-desc">Pagamento único com liberação imediata da licença definitiva.</div>
+      <button class="btn btn-success" style="margin-top:10px;" onclick="escolherPlano('PIX')">
+        ⚡ Ativar à Vista (R$ 250,00 PIX)
+      </button>
+    </div>
+
+    <div class="plan-box">
+      <div class="plan-price">2x de R$ 150,00 <span style="font-size:13px; font-weight:600; color:var(--muted);">no cartão</span></div>
+      <div class="plan-desc">Total R$ 300,00 • Receba o link de pagamento parcelado no WhatsApp.</div>
+      <button class="btn btn-primary" style="margin-top:10px;" onclick="escolherPlano('CARTAO')">
+        💳 Pagar em 2x de R$ 150,00
+      </button>
     </div>
   </div>
 </div>
@@ -532,12 +624,18 @@
 
 <script>
   // =========================================================================
-  // IDENTIDADE VISUAL FIXA DO CLIENTE (WHITELABEL TRAVADO NO CÓDIGO)
+  // IDENTIDADE VISUAL FIXA DO CLIENTE & CONFIGURAÇÃO COMERCIAL
   // =========================================================================
   const MARCA_FIXA = {
     nome: "POLACO",
     subtitulo: "Instalação, Higienização e Manutenção",
     logo: "./logo.png"
+  };
+
+  const COMERCIAL = {
+    whatsSuporte: "5514991321870", // Seu WhatsApp com 55 + DDD
+    linkPix: "",                   // Opcional: cole aqui um link de cobrança PIX se quiser abrir direto
+    linkCartao2x: ""               // Opcional: cole aqui seu link Mercado Pago 2x de R$ 150 se quiser abrir direto
   };
 
   // =========================================================================
@@ -567,6 +665,38 @@
     el.style.color = erro ? "#dc2626" : "#16a34a";
   }
 
+  function atualizarFaixaTeste(expiraEm, dataBaseAgora = new Date()) {
+    const banner = document.getElementById("trial-banner");
+    const txt = document.getElementById("trial-banner-txt");
+    const infoVal = document.getElementById("info-lic-validade");
+
+    if (!expiraEm) {
+      banner.classList.remove("show");
+      if (infoVal) infoVal.innerHTML = `<strong>Validade:</strong> Licença Definitiva`;
+      return;
+    }
+
+    const dataBr = expiraEm.split("-").reverse().join("/");
+    if (infoVal) infoVal.innerHTML = `<strong>Período de Teste até:</strong> ${dataBr}`;
+
+    const limite = new Date(expiraEm + "T23:59:59");
+    const diffMs = limite - dataBaseAgora;
+    const diasRestantes = Math.ceil(diffMs / 86400000);
+
+    // Exibe a faixa apenas quando faltarem 5 dias ou menos
+    if (diasRestantes >= 0 && diasRestantes <= 5) {
+      let msgDias = "";
+      if (diasRestantes === 0) msgDias = "Seu período de teste encerra HOJE";
+      else if (diasRestantes === 1) msgDias = "Teste gratuito: falta 1 dia (até " + dataBr + ")";
+      else msgDias = `Teste gratuito: faltam ${diasRestantes} dias (até ${dataBr})`;
+
+      txt.textContent = "⏳ " + msgDias;
+      banner.classList.add("show");
+    } else {
+      banner.classList.remove("show");
+    }
+  }
+
   async function verificarLicencaNoServidor(chave, isAtivacaoManual = false) {
     const chaveLimpa = (chave || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
     if (!chaveLimpa) {
@@ -592,6 +722,7 @@
 
       if (dados.ativa !== true) {
         setMsgLic("Esta licença foi desativada ou expirou.");
+        document.getElementById("lock-pay-box").style.display = "block";
         localStorage.removeItem(LIC_SAVED_KEY);
         if (btn) btn.disabled = false;
         return false;
@@ -603,6 +734,7 @@
         const limite = new Date(dados.expiraEm + "T23:59:59");
         if (agora > limite) {
           setMsgLic("Período de teste encerrado em " + dados.expiraEm.split("-").reverse().join("/") + ".");
+          document.getElementById("lock-pay-box").style.display = "block";
           localStorage.removeItem(LIC_SAVED_KEY);
           if (btn) btn.disabled = false;
           return false;
@@ -633,19 +765,21 @@
         expiraEm: dados.expiraEm || ""
       }));
 
-      liberarInterface(chaveLimpa);
+      liberarInterface(chaveLimpa, dados.expiraEm || "", agora);
       return true;
 
     } catch (err) {
       const salva = JSON.parse(localStorage.getItem(LIC_SAVED_KEY) || "null");
       if (!isAtivacaoManual && salva && salva.chave === chaveLimpa) {
-        if (salva.expiraEm && new Date() > new Date(salva.expiraEm + "T23:59:59")) {
-          setMsgLic("Período de teste encerrado. Conecte-se à internet para renovar.");
+        const agoraLocal = new Date();
+        if (salva.expiraEm && agoraLocal > new Date(salva.expiraEm + "T23:59:59")) {
+          setMsgLic("Período de teste encerrado em " + salva.expiraEm.split("-").reverse().join("/") + ".");
+          document.getElementById("lock-pay-box").style.display = "block";
           localStorage.removeItem(LIC_SAVED_KEY);
           if (btn) btn.disabled = false;
           return false;
         }
-        liberarInterface(chaveLimpa);
+        liberarInterface(chaveLimpa, salva.expiraEm || "", agoraLocal);
         return true;
       }
       setMsgLic("Sem conexão para validar a chave. Verifique a internet.");
@@ -659,10 +793,33 @@
     verificarLicencaNoServidor(val, true);
   }
 
-  function liberarInterface(chave) {
+  function liberarInterface(chave, expiraEm = "", dataAgora = new Date()) {
     document.getElementById("lock-screen").style.display = "none";
     document.getElementById("info-lic-chave").textContent = chave;
     document.getElementById("info-lic-dev").textContent = DEVICE_ID;
+    atualizarFaixaTeste(expiraEm, dataAgora);
+  }
+
+  function abrirModalPagamento() {
+    document.getElementById("modal-pagamento").classList.add("open");
+  }
+
+  function escolherPlano(tipo) {
+    if (tipo === "PIX") {
+      if (COMERCIAL.linkPix) {
+        window.open(COMERCIAL.linkPix, "_blank");
+        return;
+      }
+      const msg = `Olá Marcos! Quero ativar a licença definitiva do aplicativo *${MARCA_FIXA.nome}* na opção *R$ 250,00 à vista no PIX*. Pode me passar a chave PIX?`;
+      window.open(`https://wa.me/${COMERCIAL.whatsSuporte}?text=${encodeURIComponent(msg)}`, "_blank");
+    } else {
+      if (COMERCIAL.linkCartao2x) {
+        window.open(COMERCIAL.linkCartao2x, "_blank");
+        return;
+      }
+      const msg = `Olá Marcos! Quero ativar a licença definitiva do aplicativo *${MARCA_FIXA.nome}* na opção *2x de R$ 150,00 no cartão*. Pode me enviar o link de pagamento?`;
+      window.open(`https://wa.me/${COMERCIAL.whatsSuporte}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
   }
 
   function trocarChaveLocal() {
@@ -675,7 +832,7 @@
     const salva = JSON.parse(localStorage.getItem(LIC_SAVED_KEY) || "null");
     if (salva && salva.chave) {
       document.getElementById("lic-input").value = salva.chave;
-      liberarInterface(salva.chave);
+      liberarInterface(salva.chave, salva.expiraEm || "", new Date());
       verificarLicencaNoServidor(salva.chave, false).then(ok => {
         if (!ok) {
           document.getElementById("lock-screen").style.display = "flex";
