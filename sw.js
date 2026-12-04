@@ -1,4 +1,4 @@
-const CACHE_NAME = 'arcontrol-pwa-v4';
+const CACHE_NAME = 'arcontrol-pwa-v6';
 const ASSETS = [
   './',
   './index.html',
