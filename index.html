@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0284c7" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>ArControl — Climatização & Manutenção</title>
+  <title>POLACO — Climatização & Manutenção</title>
   <style>
     :root {
       --bg: #f0f9ff;
@@ -39,12 +39,13 @@
       border: 1px solid #bae6fd;
     }
     .lock-logo {
-      width: 60px; height: 60px; border-radius: 15px; margin: 0 auto 12px;
-      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      width: 68px; height: 68px; border-radius: 15px; margin: 0 auto 12px;
+      background: #0f172a;
       display: flex; align-items: center; justify-content: center;
-      color: #fff; font-weight: 800; font-size: 26px;
+      color: #fff; font-weight: 800; font-size: 26px; overflow: hidden;
       box-shadow: 0 6px 14px rgba(2, 132, 199, 0.3);
     }
+    .lock-logo img { width: 100%; height: 100%; object-fit: contain; }
     .lock-title { font-size: 22px; font-weight: 800; color: var(--navy); }
     .lock-sub { font-size: 13px; color: var(--muted); margin: 6px 0 18px; line-height: 1.4; }
     .lock-input {
@@ -63,7 +64,7 @@
     header {
       background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
       color: #fff;
-      padding: 16px 18px;
+      padding: 14px 16px;
       position: sticky;
       top: 0;
       z-index: 50;
@@ -71,12 +72,13 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-        .brand-icon {
-      height: 54px;
-      min-width: 54px;
-      max-width: 140px;
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .brand-icon {
+      height: 50px;
+      min-width: 50px;
+      max-width: 125px;
       border-radius: 10px;
       background: #0f172a;
       display: flex;
@@ -94,26 +96,15 @@
       width: auto;
       max-width: 100%;
       object-fit: contain;
-      padding: 0;
       display: block;
     }
-    .brand-sub { font-size: 11px; color: #e0f2fe; }
+    .brand-title { font-size: 19px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.15; }
+    .brand-sub { font-size: 11.5px; color: #e0f2fe; margin-top: 2px; line-height: 1.25; }
     .btn-config {
       background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4);
-      color: #fff; padding: 7px 11px; border-radius: 9px; font-size: 12px; font-weight: 600; cursor: pointer;
+      color: #fff; padding: 7px 11px; border-radius: 9px; font-size: 12px; font-weight: 600;
+      cursor: pointer; flex-shrink: 0;
     }
-
-    /* Preview da Logo na Configuração */
-    .logo-upload-box {
-      display: flex; align-items: center; gap: 12px; margin-top: 6px;
-      padding: 10px; border: 1px dashed #38bdf8; border-radius: 10px; background: #f0f9ff;
-    }
-    .logo-preview-thumb {
-      width: 48px; height: 48px; border-radius: 8px; background: #fff;
-      border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
-      overflow: hidden; flex-shrink: 0; font-size: 20px;
-    }
-    .logo-preview-thumb img { width: 100%; height: 100%; object-fit: contain; }
 
     /* Container */
     main { max-width: 760px; margin: 0 auto; padding: 16px; }
@@ -240,8 +231,8 @@
 <!-- TELA DE BLOQUEIO POR LICENÇA / VÍNCULO DE DISPOSITIVO -->
 <div id="lock-screen">
   <div class="lock-card">
-    <div class="lock-logo">❄️</div>
-    <div class="lock-title">ArControl</div>
+    <div class="lock-logo" id="lock-logo-box">❄️</div>
+    <div class="lock-title" id="lock-title-txt">POLACO</div>
     <div class="lock-sub">Insira sua chave de licença para liberar o sistema e vincular este aparelho.</div>
     <input type="text" id="lic-input" class="lock-input" placeholder="EX: AR-TESTE-01" />
     <button class="btn btn-primary" id="btn-ativar" onclick="ativarLicenca()">🔓 Liberar Acesso</button>
@@ -256,8 +247,8 @@
   <div class="brand">
     <div class="brand-icon" id="hdr-logo-box">❄️</div>
     <div>
-      <div class="brand-title" id="hdr-empresa">ArControl</div>
-      <div class="brand-sub" id="hdr-sub">Climatização & Manutenção Técnica</div>
+      <div class="brand-title" id="hdr-empresa">POLACO</div>
+      <div class="brand-sub" id="hdr-sub">Instalação, Higienização e Manutenção</div>
     </div>
   </div>
   <button class="btn-config" onclick="abrirConfig()">⚙️ Meus Dados</button>
@@ -506,31 +497,27 @@
   </div>
 </div>
 
-<!-- MODAL CONFIGURAÇÕES DO TÉCNICO -->
+<!-- MODAL CONFIGURAÇÕES DO TÉCNICO (MARCA TRAVADA NO CÓDIGO) -->
 <div class="modal-backdrop" id="modal-config">
   <div class="modal-box">
     <div class="card-title">
-      <span>⚙️ Dados do Técnico & Licença</span>
+      <span>⚙️ Dados de Contato & Licença</span>
       <button class="btn-sm btn-danger" onclick="fecharModal('modal-config')">✕</button>
     </div>
 
-    <label>Logotipo da Empresa (Topo e Laudo PDF)</label>
-    <div class="logo-upload-box">
-      <div class="logo-preview-thumb" id="cfg-logo-preview">❄️</div>
-      <div style="flex:1; display:flex; flex-wrap:wrap; gap:6px;">
-        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('cfg-logo-in').click()">🖼️ Escolher Logo</button>
-        <button type="button" class="btn btn-danger btn-sm" id="btn-remover-logo" style="display:none;" onclick="removerLogoConfig()">Remover</button>
-        <input type="file" id="cfg-logo-in" accept="image/*" style="display:none;" onchange="carregarLogoConfig(this)" />
+    <div style="display:flex; align-items:center; gap:10px; padding:10px; background:#f0f9ff; border:1px solid var(--border); border-radius:10px; margin-bottom:6px;">
+      <div class="brand-icon" id="cfg-fixed-logo" style="height:42px; min-width:42px;">❄️</div>
+      <div>
+        <div style="font-weight:800; font-size:14px; color:var(--navy);" id="cfg-fixed-nome">POLACO</div>
+        <div style="font-size:11px; color:var(--muted);" id="cfg-fixed-sub">Instalação, Higienização e Manutenção</div>
       </div>
     </div>
 
-    <label>Nome Comercial / Técnico</label>
-    <input type="text" id="cfg-nome" placeholder="Ex: Silva Climatização" />
     <label>Telefone / WhatsApp Comercial</label>
     <input type="text" id="cfg-tel" placeholder="Ex: (14) 99999-0000" />
-    <label>Cidade / Região de Atendimento</label>
+    <label>Cidade / Região de Atendimento (Sai no Laudo PDF)</label>
     <input type="text" id="cfg-cidade" placeholder="Ex: Conchas e Região - SP" />
-    <button class="btn btn-primary" onclick="salvarConfig()">Salvar Configurações</button>
+    <button class="btn btn-primary" onclick="salvarConfig()">Salvar Contato</button>
 
     <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border); font-size:12px; color:var(--muted);">
       <div><strong>Licença Ativa:</strong> <span id="info-lic-chave">---</span></div>
@@ -544,6 +531,16 @@
 <div id="print-laudo"></div>
 
 <script>
+  // =========================================================================
+  // IDENTIDADE VISUAL FIXA DO CLIENTE (WHITELABEL TRAVADO NO CÓDIGO)
+  // Para adaptar para outro cliente no futuro, basta alterar apenas este bloco:
+  // =========================================================================
+  const MARCA_FIXA = {
+    nome: "POLACO",
+    subtitulo: "Instalação, Higienização e Manutenção",
+    logo: "./logo.png"
+  };
+
   // =========================================================================
   // CONFIGURAÇÃO DO FIREBASE REALTIME DATABASE (LICENCIAMENTO POR DISPOSITIVO)
   // =========================================================================
@@ -670,18 +667,15 @@
   })();
 
   // =========================================================================
-  // DADOS DO APLICATIVO ARCONTROL
+  // DADOS DO APLICATIVO
   // =========================================================================
   const STORAGE_KEY = 'arcontrol_aparelhos_v1';
   const CFG_KEY = 'arcontrol_cfg_v1';
 
   let config = JSON.parse(localStorage.getItem(CFG_KEY)) || {
-    nome: 'ArControl Climatização',
     tel: '',
-    cidade: 'Atendimento Especializado',
-    logo: ''
+    cidade: 'Atendimento Especializado'
   };
-  let logoTempBase64 = config.logo || '';
 
   let aparelhos = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
     {
@@ -720,75 +714,33 @@
   let fotosLaudo = { antes: '', depois: '' };
 
   function aplicarConfig() {
-    document.getElementById('hdr-empresa').textContent = config.nome || 'ArControl';
-    document.getElementById('hdr-sub').textContent = config.cidade || 'Climatização & Manutenção';
-    const logoBox = document.getElementById('hdr-logo-box');
-    if (config.logo) {
-      logoBox.innerHTML = `<img src="${config.logo}" alt="Logo" />`;
-    } else {
-      logoBox.textContent = '❄️';
+    document.title = `${MARCA_FIXA.nome} — Climatização & Manutenção`;
+    document.getElementById('hdr-empresa').textContent = MARCA_FIXA.nome;
+    document.getElementById('hdr-sub').textContent = MARCA_FIXA.subtitulo;
+    document.getElementById('lock-title-txt').textContent = MARCA_FIXA.nome;
+    document.getElementById('cfg-fixed-nome').textContent = MARCA_FIXA.nome;
+    document.getElementById('cfg-fixed-sub').textContent = MARCA_FIXA.subtitulo;
+
+    if (MARCA_FIXA.logo) {
+      const imgTag = `<img src="${MARCA_FIXA.logo}" alt="${MARCA_FIXA.nome}" onerror="this.parentElement.textContent='❄️'" />`;
+      document.getElementById('hdr-logo-box').innerHTML = imgTag;
+      document.getElementById('lock-logo-box').innerHTML = imgTag;
+      document.getElementById('cfg-fixed-logo').innerHTML = imgTag;
     }
-  }
-
-  function atualizarPreviewLogoModal() {
-    const prev = document.getElementById('cfg-logo-preview');
-    const btnRem = document.getElementById('btn-remover-logo');
-    if (logoTempBase64) {
-      prev.innerHTML = `<img src="${logoTempBase64}" alt="Logo" />`;
-      btnRem.style.display = 'inline-flex';
-    } else {
-      prev.textContent = '❄️';
-      btnRem.style.display = 'none';
-    }
-  }
-
-  function carregarLogoConfig(input) {
-    const file = input.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = e => {
-      const img = new Image();
-      img.onload = () => {
-        const canvas = document.createElement('canvas');
-        const maxSide = 220;
-        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
-        canvas.width = Math.round(img.width * scale);
-        canvas.height = Math.round(img.height * scale);
-        const ctx = canvas.getContext('2d');
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        logoTempBase64 = canvas.toDataURL('image/png');
-        atualizarPreviewLogoModal();
-      };
-      img.src = e.target.result;
-    };
-    reader.readAsDataURL(file);
-  }
-
-  function removerLogoConfig() {
-    logoTempBase64 = '';
-    document.getElementById('cfg-logo-in').value = '';
-    atualizarPreviewLogoModal();
   }
 
   function abrirConfig() {
-    document.getElementById('cfg-nome').value = config.nome;
-    document.getElementById('cfg-tel').value = config.tel;
-    document.getElementById('cfg-cidade').value = config.cidade;
-    logoTempBase64 = config.logo || '';
-    atualizarPreviewLogoModal();
+    document.getElementById('cfg-tel').value = config.tel || '';
+    document.getElementById('cfg-cidade').value = config.cidade || '';
     document.getElementById('modal-config').classList.add('open');
   }
 
   function salvarConfig() {
     config = {
-      nome: document.getElementById('cfg-nome').value.trim() || 'ArControl Climatização',
       tel: document.getElementById('cfg-tel').value.trim(),
-      cidade: document.getElementById('cfg-cidade').value.trim(),
-      logo: logoTempBase64
+      cidade: document.getElementById('cfg-cidade').value.trim()
     };
     localStorage.setItem(CFG_KEY, JSON.stringify(config));
-    aplicarConfig();
     fecharModal('modal-config');
   }
 
@@ -840,7 +792,7 @@
       if (termo && !textoBusca.includes(termo)) return;
 
       const msgWhats = encodeURIComponent(
-        `Olá ${ap.cliente}! Aqui é da ${config.nome}. Tudo bem? ` +
+        `Olá ${ap.cliente}! Aqui é da ${MARCA_FIXA.nome}. Tudo bem? ` +
         `Pelo nosso controle técnico, o ar-condicionado *${ap.marca} (${ap.btus})* do ambiente *${ap.ambiente}* ` +
         `já completou o ciclo de ${ap.perfil} meses desde a última manutenção. ` +
         `Vamos agendar a higienização preventiva para manter o rendimento e a economia de energia?`
@@ -981,7 +933,7 @@
     const det = document.getElementById('btu-detalhe').textContent;
     const val = document.getElementById('btu-valor').value;
 
-    let msg = `Olá ${cli}! Segue o dimensionamento técnico realizado pela *${config.nome}*:\n\n` +
+    let msg = `Olá ${cli}! Segue o dimensionamento técnico realizado pela *${MARCA_FIXA.nome}*:\n\n` +
               `❄️ *Aparelho Recomendado:* Split Inverter ${btu}\n` +
               `📐 *Base:* ${det}\n`;
     if (val) msg += `💰 *Investimento Instalação Padrão:* R$ ${parseFloat(val).toFixed(2).replace('.', ',')}\n`;
@@ -1024,9 +976,11 @@
     const obs = document.getElementById('ld-obs').value.trim();
     const checks = Array.from(document.querySelectorAll('#ld-checklist input:checked')).map(c => c.value);
 
-    const logoLaudoHtml = config.logo
-      ? `<img src="${config.logo}" style="width:48px; height:48px; object-fit:contain; border-radius:8px; border:1px solid #bae6fd; padding:2px;" />`
+    const logoLaudoHtml = MARCA_FIXA.logo
+      ? `<img src="${MARCA_FIXA.logo}" style="height:52px; width:auto; max-width:130px; object-fit:contain; border-radius:8px; background:#0f172a;" />`
       : '';
+
+    const subLinha = [MARCA_FIXA.subtitulo, config.cidade, config.tel].filter(Boolean).join(' • ');
 
     const html = `
       <div style="border:2px solid #0284c7; padding:20px; border-radius:10px; font-family:Arial,sans-serif;">
@@ -1034,8 +988,8 @@
           <div style="display:flex; align-items:center; gap:12px;">
             ${logoLaudoHtml}
             <div>
-              <h2 style="margin:0; color:#0369a1;">${config.nome}</h2>
-              <div style="font-size:12px; color:#475569;">${config.cidade} ${config.tel ? '• ' + config.tel : ''}</div>
+              <h2 style="margin:0; color:#0369a1;">${MARCA_FIXA.nome}</h2>
+              <div style="font-size:12px; color:#475569;">${subLinha}</div>
             </div>
           </div>
           <div style="text-align:right;">
@@ -1066,7 +1020,7 @@
         ${obs ? `<p style="margin-top:14px; font-size:12px; background:#f0f9ff; padding:10px; border-radius:6px;"><strong>Observações:</strong> ${obs}</p>` : ''}
         <div style="margin-top:26px; text-align:center; font-size:11px; color:#64748b;">
           _____________________________________________<br/>
-          Responsável Técnico — ${config.nome}
+          Responsável Técnico — ${MARCA_FIXA.nome}
         </div>
       </div>
     `;
@@ -1078,7 +1032,7 @@
     const cli = document.getElementById('ld-cliente').value.trim() || 'Cliente';
     const equip = document.getElementById('ld-equip').value.trim() || 'Ar-condicionado';
     const serv = document.getElementById('ld-servico').value;
-    const msg = `Olá ${cli}! Concluímos o atendimento técnico pela *${config.nome}*:\n\n` +
+    const msg = `Olá ${cli}! Concluímos o atendimento técnico pela *${MARCA_FIXA.nome}*:\n\n` +
                 `❄️ *Equipamento:* ${equip}\n` +
                 `🛠️ *Serviço:* ${serv}\n` +
                 `✅ *Status:* Testado e operando dentro dos parâmetros normais.\n\n` +
