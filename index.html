@@ -568,11 +568,93 @@
     el.style.color = erro ? "#dc2626" : "#16a34a";
   }
 
-  async function verificarLicencaNoServidor(chave, isAtivacaoManual = false) {
+    async function verificarLicencaNoServidor(chave, isAtivacaoManual = false) {
     const chaveLimpa = (chave || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
     if (!chaveLimpa) {
       setMsgLic("Digite uma chave de licença válida.");
       return false;
+    }
+
+    const btn = document.getElementById("btn-ativar");
+    if (btn) btn.disabled = true;
+    if (isAtivacaoManual) setMsgLic("Validando licença e vinculando aparelho...", false);
+
+    try {
+      const url = `${FIREBASE_DB_URL}/${LIC_PATH}/${chaveLimpa}.json`;
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error("Falha de conexão com servidor.");
+      const dados = await resp.json();
+
+      if (!dados) {
+        setMsgLic("Chave de licença não encontrada.");
+        if (btn) btn.disabled = false;
+        return false;
+      }
+
+      if (dados.ativa !== true) {
+        setMsgLic("Esta licença foi desativada ou expirou.");
+        localStorage.removeItem(LIC_SAVED_KEY);
+        if (btn) btn.disabled = false;
+        return false;
+      }
+
+      const dataServidorHeader = resp.headers.get("Date");
+      const agora = dataServidorHeader ? new Date(dataServidorHeader) : new Date();
+      if (dados.expiraEm) {
+        const limite = new Date(dados.expiraEm + "T23:59:59");
+        if (agora > limite) {
+          setMsgLic("Período de teste encerrado em " + dados.expiraEm.split("-").reverse().join("/") + ".");
+          localStorage.removeItem(LIC_SAVED_KEY);
+          if (btn) btn.disabled = false;
+          return false;
+        }
+      }
+
+      if (dados.deviceId && dados.deviceId !== "" && dados.deviceId !== DEVICE_ID) {
+        setMsgLic("Chave bloqueada: já vinculada a outro celular.");
+        localStorage.removeItem(LIC_SAVED_KEY);
+        if (btn) btn.disabled = false;
+        return false;
+      }
+
+      if (!dados.deviceId || dados.deviceId === "") {
+        await fetch(url, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            deviceId: DEVICE_ID,
+            ativadoEm: agora.toISOString()
+          })
+        });
+      }
+
+      localStorage.setItem(LIC_SAVED_KEY, JSON.stringify({
+        chave: chaveLimpa,
+        cliente: dados.cliente || "",
+        expiraEm: dados.expiraEm || ""
+      }));
+
+      liberarInterface(chaveLimpa);
+      return true;
+
+    } catch (err) {
+      const salva = JSON.parse(localStorage.getItem(LIC_SAVED_KEY) || "null");
+      if (!isAtivacaoManual && salva && salva.chave === chaveLimpa) {
+        if (salva.expiraEm && new Date() > new Date(salva.expiraEm + "T23:59:59")) {
+          setMsgLic("Período de teste encerrado. Conecte-se à internet para renovar.");
+          localStorage.removeItem(LIC_SAVED_KEY);
+          if (btn) btn.disabled = false;
+          return false;
+        }
+        liberarInterface(chaveLimpa);
+        return true;
+      }
+      setMsgLic("Sem conexão para validar a chave. Verifique a internet.");
+      if (btn) btn.disabled = false;
+      return false;
+    }
+  }
+
     }
 
     const btn = document.getElementById("btn-ativar");
