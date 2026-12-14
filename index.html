@@ -3,205 +3,683 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0284c7" />
+  <meta name="theme-color" content="#0f172a" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>ArControl — Climatização & Manutenção</title>
+  <title>ArControl — Climatização & Manutenção Técnica</title>
   <style>
     :root {
-      --bg: #f0f9ff;
+      --bg: #f8fafc;
       --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --navy: #0f172a;
+      --navy-soft: #1e293b;
       --primary: #0284c7;
       --primary-dark: #0369a1;
-      --accent: #38bdf8;
-      --navy: #0369a1;
+      --primary-light: #e0f2fe;
       --text: #0f172a;
-      --muted: #475569;
-      --border: #bae6fd;
-      --success: #16a34a;
+      --text-secondary: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
       --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
       --danger: #dc2626;
-      --radius: 14px;
-      --shadow: 0 4px 14px rgba(2, 132, 199, 0.08);
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 84px; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 92px;
+      line-height: 1.45;
+    }
 
     /* TELA DE BLOQUEIO / LICENÇA */
     #lock-screen {
-      position: fixed; inset: 0; z-index: 9999;
-      background: linear-gradient(145deg, #e0f2fe 0%, #38bdf8 55%, #0284c7 100%);
-      display: flex; align-items: center; justify-content: center; padding: 20px;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(160deg, #0f172a 0%, #0c4a6e 55%, #0284c7 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
     }
     .lock-card {
-      background: #fff; border-radius: 20px; max-width: 400px; width: 100%;
-      padding: 28px 22px; text-align: center; box-shadow: 0 20px 40px rgba(2, 132, 199, 0.25);
-      border: 1px solid #bae6fd;
+      background: #ffffff;
+      border-radius: 22px;
+      max-width: 400px;
+      width: 100%;
+      padding: 30px 24px;
+      text-align: center;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.15);
     }
     .lock-logo {
-      width: 60px; height: 60px; border-radius: 15px; margin: 0 auto 12px;
-      background: linear-gradient(135deg, #38bdf8, #0284c7);
-      display: flex; align-items: center; justify-content: center;
-      color: #fff; font-weight: 800; font-size: 26px;
-      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.3);
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      margin: 0 auto 14px;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #38bdf8;
+      font-weight: 800;
+      font-size: 28px;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.22);
     }
-    .lock-title { font-size: 22px; font-weight: 800; color: var(--navy); }
-    .lock-sub { font-size: 13px; color: var(--muted); margin: 6px 0 18px; line-height: 1.4; }
+    .lock-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.4px;
+    }
+    .lock-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 6px 0 20px;
+      line-height: 1.45;
+    }
     .lock-input {
-      width: 100%; padding: 13px; border: 2px solid #bae6fd; border-radius: 12px;
-      font-size: 16px; font-weight: 700; text-align: center; text-transform: uppercase;
-      letter-spacing: 1px; margin-bottom: 12px; outline: none; background: #f0f9ff;
+      width: 100%;
+      padding: 14px;
+      border: 2px solid var(--border-strong);
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 800;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 12px;
+      outline: none;
+      background: var(--bg);
+      color: var(--navy);
+      transition: 0.15s;
     }
-    .lock-input:focus { border-color: var(--primary); background: #fff; }
-    .lock-msg { font-size: 12px; margin-top: 10px; min-height: 18px; font-weight: 600; }
+    .lock-input:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+    .lock-msg {
+      font-size: 12.5px;
+      margin-top: 10px;
+      min-height: 18px;
+      font-weight: 600;
+    }
     .lock-device {
-      margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border);
-      font-size: 11px; color: var(--muted);
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
     }
 
-    /* Header */
+    /* HEADER ALTO CONTRASTE */
     header {
-      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
-      color: #fff;
-      padding: 16px 18px;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 14px 16px;
       position: sticky;
       top: 0;
       z-index: 50;
-      box-shadow: 0 2px 12px rgba(2, 132, 199, 0.22);
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.18);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
     .brand-icon {
-      width: 38px; height: 38px; border-radius: 10px;
-      background: #ffffff;
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 18px; color: #0284c7;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 19px;
+      color: #38bdf8;
+      flex-shrink: 0;
     }
-    .brand-title { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
-    .brand-sub { font-size: 11px; color: #e0f2fe; }
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .btn-config {
-      background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4);
-      color: #fff; padding: 7px 11px; border-radius: 9px; font-size: 12px; font-weight: 600; cursor: pointer;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: 0.15s;
+    }
+    .btn-config:active {
+      transform: scale(0.97);
     }
 
-    /* Container */
-    main { max-width: 760px; margin: 0 auto; padding: 16px; }
-    .tab-pane { display: none; animation: fadeIn 0.2s ease; }
-    .tab-pane.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
-    /* Cards & Forms */
-    .card {
-      background: var(--surface); border-radius: var(--radius); padding: 16px;
-      box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 14px;
+    /* MAIN CONTAINER */
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px;
     }
-    .card-title { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 520px) { .grid-2 { grid-template-columns: 1fr; } }
-
-    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; margin-top: 8px; }
-    input, select, textarea {
-      width: 100%; padding: 10px 12px; border: 1px solid #bae6fd; border-radius: 10px;
-      font-size: 14px; color: var(--text); background: #f8fafc; outline: none;
+    .tab-pane {
+      display: none;
+      animation: fadeIn 0.18s ease;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--primary); background: #fff; }
-    textarea { resize: vertical; min-height: 68px; }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 11px 16px; border-radius: 10px; font-size: 14px; font-weight: 600;
-      border: none; cursor: pointer; transition: 0.15s; width: 100%; margin-top: 12px;
+    .tab-pane.active {
+      display: block;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-success { background: var(--success); color: #fff; }
-    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
-    .btn-danger { background: #fee2e2; color: var(--danger); }
-    .btn-sm { padding: 7px 11px; font-size: 12px; width: auto; margin-top: 0; border-radius: 8px; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-    /* KPI / Radar */
-    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    /* KPIS CLICÁVEIS (FILTROS RÁPIDOS) */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
     .kpi {
-      background: var(--surface); padding: 12px; border-radius: 12px; border: 1px solid var(--border);
-      text-align: center; box-shadow: var(--shadow);
+      background: var(--surface);
+      padding: 13px 10px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      text-align: center;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
     }
-    .kpi-val { font-size: 20px; font-weight: 800; color: var(--navy); }
-    .kpi-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .kpi:hover {
+      border-color: var(--border-strong);
+    }
+    .kpi:active {
+      transform: scale(0.97);
+    }
+    .kpi.kpi-active {
+      border-color: var(--navy);
+      background: #ffffff;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
+    }
+    .kpi.kpi-active[data-filter="VENCENDO"] {
+      border-color: var(--warning);
+      background: var(--warning-bg);
+    }
+    .kpi.kpi-active[data-filter="ATRASADOS"] {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+    .kpi-val {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .kpi-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .kpi-hint {
+      font-size: 10px;
+      color: var(--primary);
+      font-weight: 600;
+      margin-top: 2px;
+      opacity: 0.85;
+    }
 
-    /* Badges */
-    .badge { padding: 3px 8px; border-radius: 20px; font-size: 11px; font-weight: 700; display: inline-block; }
-    .badge-ok { background: #dcfce7; color: #166534; }
-    .badge-warn { background: #fef3c7; color: #92400e; }
-    .badge-late { background: #fee2e2; color: #991b1b; }
-    .badge-info { background: #e0f2fe; color: #0369a1; }
+    /* CARDS & FORMS */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
 
-    /* List Items */
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+      margin-top: 10px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      color: var(--text);
+      background: #ffffff;
+      outline: none;
+      transition: 0.15s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+    }
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    /* PRÉVIA DE DATA NO MODAL */
+    .period-preview {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      border: 1px solid #bae6fd;
+      color: var(--primary-dark);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: 0.15s;
+      width: 100%;
+      margin-top: 12px;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .btn-navy {
+      background: var(--navy);
+      color: #ffffff;
+    }
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+    .btn-outline {
+      background: #ffffff;
+      color: var(--navy);
+      border: 1.5px solid var(--border-strong);
+    }
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+    .btn-sm {
+      padding: 8px 11px;
+      font-size: 12.5px;
+      width: auto;
+      margin-top: 0;
+      border-radius: 9px;
+    }
+
+    /* BADGES SEMÂNTICOS */
+    .badge {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+    .badge-ok {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+    .badge-warn {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+    }
+    .badge-late {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+    .badge-info {
+      background: var(--surface-alt);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    /* CARDS DE APARELHOS (HIERARQUIA LIMPA) */
+    .filter-status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      padding: 7px 10px;
+      background: var(--surface-alt);
+      border-radius: 9px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
     .item-box {
-      border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px;
-      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--success);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 11px;
+      background: #ffffff;
+      box-shadow: var(--shadow);
     }
-    .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .item-title { font-weight: 700; font-size: 14px; color: var(--navy); }
-    .item-meta { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
-    .item-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .item-box.status-warn {
+      border-left-color: var(--warning);
+    }
+    .item-box.status-late {
+      border-left-color: var(--danger);
+    }
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .item-title {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+    .item-sub {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+    .item-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+    .item-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .item-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 7px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--surface-alt);
+    }
+    .secondary-actions {
+      display: none;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .secondary-actions.open {
+      display: grid;
+    }
 
-    /* BTU Result Box */
+    /* BOTÃO FLUTUANTE (+) PARA USO COM UMA MÃO */
+    .fab-add {
+      position: fixed;
+      right: 18px;
+      bottom: 76px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      font-size: 28px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.38);
+      cursor: pointer;
+      z-index: 45;
+      transition: 0.15s;
+    }
+    .fab-add:active {
+      transform: scale(0.93);
+    }
+
+    /* BTU RESULT BOX */
     .btu-result {
-      background: linear-gradient(135deg, #38bdf8, #0284c7);
-      color: #fff; border-radius: 12px; padding: 16px; margin-top: 14px; text-align: center;
+      background: var(--navy);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 18px;
+      margin-top: 14px;
+      text-align: center;
+      border: 1px solid #1e293b;
     }
-    .btu-big { font-size: 28px; font-weight: 800; margin: 4px 0; }
+    .btu-big {
+      font-size: 30px;
+      font-weight: 800;
+      color: #38bdf8;
+      margin: 4px 0;
+      font-variant-numeric: tabular-nums;
+    }
 
-    /* Photos preview */
-    .photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+    /* PHOTOS PREVIEW */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
     .photo-slot {
-      border: 1px dashed #38bdf8; border-radius: 10px; padding: 10px; text-align: center;
-      background: #f0f9ff; position: relative; min-height: 130px; display: flex;
-      flex-direction: column; align-items: center; justify-content: center; cursor: pointer;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      background: var(--bg);
+      position: relative;
+      min-height: 130px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
     }
-    .photo-slot img { max-width: 100%; max-height: 140px; border-radius: 8px; object-fit: cover; }
+    .photo-slot img {
+      max-width: 100%;
+      max-height: 140px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
 
-    /* Checklist items */
-    .chk-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #e0f2fe; font-size: 13px; }
-    .chk-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); }
+    /* CHECKLIST ITEMS */
+    .chk-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--surface-alt);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .chk-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
 
-    /* Bottom Nav */
+    /* BOTTOM NAV */
     nav.bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
-      border-top: 1px solid var(--border); display: flex; justify-content: space-around;
-      padding: 6px 4px; z-index: 50; box-shadow: 0 -2px 10px rgba(2, 132, 199, 0.06);
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 4px 8px;
+      z-index: 50;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.05);
     }
     .nav-btn {
-      background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 600;
-      display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 6px;
-      cursor: pointer; flex: 1;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 5px 6px;
+      cursor: pointer;
+      flex: 1;
+      border-radius: 10px;
+      transition: 0.15s;
     }
-    .nav-btn.active { color: var(--primary); }
-    .nav-ico { font-size: 18px; }
+    .nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+    .nav-ico {
+      font-size: 18px;
+    }
 
-    /* Modal */
+    /* MODAL */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(3, 105, 161, 0.45); z-index: 100;
-      display: none; align-items: center; justify-content: center; padding: 16px;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
     }
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open {
+      display: flex;
+    }
     .modal-box {
-      background: #fff; border-radius: 16px; max-width: 500px; width: 100%;
-      max-height: 90vh; overflow-y: auto; padding: 18px; border: 1px solid var(--border);
+      background: #ffffff;
+      border-radius: 18px;
+      max-width: 500px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
     }
 
-    /* Print Area (Laudo PDF) */
+    /* PRINT AREA (LAUDO PDF) */
     #print-laudo { display: none; }
     @media print {
       body * { visibility: hidden; }
       #print-laudo, #print-laudo * { visibility: visible; }
       #print-laudo {
-        display: block !important; position: absolute; left: 0; top: 0; width: 100%;
-        background: #fff; color: #000; padding: 20px;
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff;
+        color: #000000;
+        padding: 20px;
       }
     }
   </style>
@@ -226,7 +704,7 @@
 <header>
   <div class="brand">
     <div class="brand-icon">❄️</div>
-    <div>
+    <div style="min-width:0;">
       <div class="brand-title" id="hdr-empresa">ArControl</div>
       <div class="brand-sub" id="hdr-sub">Climatização & Manutenção Técnica</div>
     </div>
@@ -237,27 +715,35 @@
 <main>
   <!-- ABA 1: RADAR PREVENTIVO & CLIENTES -->
   <section id="tab-radar" class="tab-pane active">
+    <!-- KPIS CLICÁVEIS PARA FILTRO RÁPIDO -->
     <div class="kpi-row">
-      <div class="kpi">
+      <div class="kpi kpi-active" data-filter="TODOS" onclick="selecionarFiltroKPI('TODOS')">
         <div class="kpi-val" id="kpi-total">0</div>
-        <div class="kpi-lbl">Aparelhos</div>
+        <div class="kpi-lbl">Todos</div>
+        <div class="kpi-hint">Ver lista</div>
       </div>
-      <div class="kpi">
+      <div class="kpi" data-filter="VENCENDO" onclick="selecionarFiltroKPI('VENCENDO')">
         <div class="kpi-val" style="color: var(--warning);" id="kpi-vencer">0</div>
-        <div class="kpi-lbl">Vencendo (15d)</div>
+        <div class="kpi-lbl">Vencendo</div>
+        <div class="kpi-hint">Até 15 dias</div>
       </div>
-      <div class="kpi">
+      <div class="kpi" data-filter="ATRASADOS" onclick="selecionarFiltroKPI('ATRASADOS')">
         <div class="kpi-val" style="color: var(--danger);" id="kpi-vencidos">0</div>
         <div class="kpi-lbl">Atrasados</div>
+        <div class="kpi-hint">Urgentes</div>
       </div>
     </div>
 
     <div class="card">
       <div class="card-title">
-        <span>📡 Radar de Preventivas & Fichas</span>
-        <button class="btn btn-primary btn-sm" onclick="abrirModalAparelho()">+ Novo Aparelho</button>
+        <span>📡 Radar de Preventivas</span>
+        <button class="btn btn-navy btn-sm" onclick="abrirModalAparelho()">+ Novo Aparelho</button>
       </div>
-      <input type="text" id="busca-aparelho" placeholder="Buscar cliente, ambiente, marca ou gás..." oninput="renderAparelhos()" />
+      <input type="text" id="busca-aparelho" placeholder="Buscar cliente, ambiente, marca, período ou gás..." oninput="renderAparelhos()" />
+      <div id="barra-filtro-ativo" class="filter-status-bar" style="display:none;">
+        <span id="txt-filtro-ativo">Mostrando: Todos</span>
+        <button type="button" onclick="selecionarFiltroKPI('TODOS')" style="background:none;border:none;color:var(--primary);font-weight:700;cursor:pointer;font-size:12px;">Limpar filtro ✕</button>
+      </div>
       <div id="lista-aparelhos" style="margin-top: 12px;"></div>
     </div>
   </section>
@@ -304,9 +790,9 @@
       </div>
 
       <div class="btu-result">
-        <div style="font-size: 12px; opacity: 0.95;">CAPACIDADE TÉCNICA RECOMENDADA</div>
+        <div style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.5px; color: #94a3b8;">CAPACIDADE TÉCNICA RECOMENDADA</div>
         <div class="btu-big" id="btu-comercial">12.000 BTUs</div>
-        <div style="font-size: 12px;" id="btu-detalhe">Cálculo exato: 11.800 BTUs (14,0 m²)</div>
+        <div style="font-size: 12.5px; color: #e2e8f0;" id="btu-detalhe">Cálculo exato: 11.800 BTUs (14,0 m²)</div>
       </div>
 
       <label style="margin-top: 14px;">Mini-Orçamento de Instalação (Opcional)</label>
@@ -361,21 +847,21 @@
       <div class="photo-grid">
         <div class="photo-slot" onclick="document.getElementById('foto-antes-in').click()">
           <img id="prev-antes" style="display:none;" />
-          <span id="lbl-antes" style="font-size:12px; color:var(--muted);">📷 Toque para Foto ANTES</span>
+          <span id="lbl-antes" style="font-size:12.5px; font-weight:600; color:var(--muted);">📷 Toque para Foto ANTES</span>
           <input type="file" id="foto-antes-in" accept="image/*" style="display:none;" onchange="carregarFoto(this, 'antes')" />
         </div>
         <div class="photo-slot" onclick="document.getElementById('foto-depois-in').click()">
           <img id="prev-depois" style="display:none;" />
-          <span id="lbl-depois" style="font-size:12px; color:var(--muted);">📷 Toque para Foto DEPOIS</span>
+          <span id="lbl-depois" style="font-size:12.5px; font-weight:600; color:var(--muted);">📷 Toque para Foto DEPOIS</span>
           <input type="file" id="foto-depois-in" accept="image/*" style="display:none;" onchange="carregarFoto(this, 'depois')" />
         </div>
       </div>
 
       <label>Observações Técnicas / Recomendações</label>
-      <textarea id="ld-obs" placeholder="Ex: Equipamento operando dentro dos parâmetros normais. Próxima higienização em 6 meses."></textarea>
+      <textarea id="ld-obs" placeholder="Ex: Equipamento operando dentro dos parâmetros normais. Próxima higienização conforme ciclo do local."></textarea>
 
       <div class="grid-2">
-        <button class="btn btn-primary" onclick="gerarLaudoPDF()">🖨️ Gerar Laudo PDF</button>
+        <button class="btn btn-navy" onclick="gerarLaudoPDF()">🖨️ Gerar Laudo PDF</button>
         <button class="btn btn-success" onclick="enviarResumoLaudoWhats()">📲 Resumo WhatsApp</button>
       </div>
     </div>
@@ -407,6 +893,9 @@
   </section>
 </main>
 
+<!-- BOTÃO FLUTUANTE (+) NO RADAR -->
+<button class="fab-add" id="fab-novo-aparelho" onclick="abrirModalAparelho()" title="Cadastrar Aparelho">+</button>
+
 <!-- NAVEGAÇÃO INFERIOR -->
 <nav class="bottom-nav">
   <button class="nav-btn active" onclick="mudarAba('radar', this)"><span class="nav-ico">📡</span>Radar</button>
@@ -432,7 +921,7 @@
       </div>
       <div>
         <label>Perfil / Período do Local</label>
-        <input type="text" id="ap-perfil" list="lista-periodos-local" placeholder="Ex: 6 meses, 3 meses, 45 dias, 2 semanas" value="6 meses" />
+        <input type="text" id="ap-perfil" list="lista-periodos-local" placeholder="Ex: 6 meses, 3 meses, 45 dias, 2 semanas" value="6 meses" oninput="atualizarPreviaPeriodo()" />
         <datalist id="lista-periodos-local">
           <option value="6 meses">Residencial (6 meses)</option>
           <option value="3 meses">Comercial / Clínica (3 meses)</option>
@@ -442,6 +931,12 @@
         </datalist>
       </div>
     </div>
+
+    <div class="period-preview" id="previa-periodo-box">
+      <span>📅 Próxima preventiva prevista:</span>
+      <strong id="previa-periodo-data">--/--/----</strong>
+    </div>
+
     <div class="grid-2">
       <div>
         <label>Ambiente</label>
@@ -474,7 +969,7 @@
       </div>
     </div>
     <label>Data da Última Manutenção / Instalação</label>
-    <input type="date" id="ap-data" />
+    <input type="date" id="ap-data" onchange="atualizarPreviaPeriodo()" />
     <label>Notas Técnicas</label>
     <input type="text" id="ap-obs" placeholder="Ex: Condensadora na laje, precisa escada 4m" />
     <button class="btn btn-primary" onclick="salvarAparelho()">💾 Salvar Ficha Técnica</button>
@@ -496,10 +991,10 @@
     <input type="text" id="cfg-cidade" placeholder="Ex: Conchas e Região - SP" />
     <button class="btn btn-primary" onclick="salvarConfig()">Salvar Configurações</button>
 
-    <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border); font-size:12px; color:var(--muted);">
+    <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border); font-size:12.5px; color:var(--muted);">
       <div><strong>Licença Ativa:</strong> <span id="info-lic-chave">---</span></div>
       <div><strong>Dispositivo Vinculado:</strong> <span id="info-lic-dev">---</span></div>
-      <button class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="trocarChaveLocal()">🔑 Desvincular Chave neste Aparelho</button>
+      <button class="btn btn-outline btn-sm" style="margin-top:10px;" onclick="trocarChaveLocal()">🔑 Desvincular Chave neste Aparelho</button>
     </div>
   </div>
 </div>
@@ -532,7 +1027,7 @@
   function setMsgLic(texto, erro = true) {
     const el = document.getElementById("lic-msg");
     el.textContent = texto;
-    el.style.color = erro ? "#dc2626" : "#16a34a";
+    el.style.color = erro ? "#dc2626" : "#059669";
   }
 
   async function verificarLicencaNoServidor(chave, isAtivacaoManual = false) {
@@ -565,6 +1060,18 @@
         return false;
       }
 
+      const dataServidorHeader = resp.headers.get("Date");
+      const agora = dataServidorHeader ? new Date(dataServidorHeader) : new Date();
+      if (dados.expiraEm) {
+        const limite = new Date(dados.expiraEm + "T23:59:59");
+        if (agora > limite) {
+          setMsgLic("Período de teste encerrado em " + dados.expiraEm.split("-").reverse().join("/") + ".");
+          localStorage.removeItem(LIC_SAVED_KEY);
+          if (btn) btn.disabled = false;
+          return false;
+        }
+      }
+
       if (dados.deviceId && dados.deviceId !== "" && dados.deviceId !== DEVICE_ID) {
         setMsgLic("Chave bloqueada: já vinculada a outro celular.");
         localStorage.removeItem(LIC_SAVED_KEY);
@@ -578,14 +1085,15 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             deviceId: DEVICE_ID,
-            ativadoEm: new Date().toISOString()
+            ativadoEm: agora.toISOString()
           })
         });
       }
 
       localStorage.setItem(LIC_SAVED_KEY, JSON.stringify({
         chave: chaveLimpa,
-        cliente: dados.cliente || ""
+        cliente: dados.cliente || "",
+        expiraEm: dados.expiraEm || ""
       }));
 
       liberarInterface(chaveLimpa);
@@ -594,6 +1102,12 @@
     } catch (err) {
       const salva = JSON.parse(localStorage.getItem(LIC_SAVED_KEY) || "null");
       if (!isAtivacaoManual && salva && salva.chave === chaveLimpa) {
+        if (salva.expiraEm && new Date() > new Date(salva.expiraEm + "T23:59:59")) {
+          setMsgLic("Período de teste encerrado. Conecte-se à internet para renovar.");
+          localStorage.removeItem(LIC_SAVED_KEY);
+          if (btn) btn.disabled = false;
+          return false;
+        }
         liberarInterface(chaveLimpa);
         return true;
       }
@@ -638,6 +1152,8 @@
   // =========================================================================
   const STORAGE_KEY = 'arcontrol_aparelhos_v1';
   const CFG_KEY = 'arcontrol_cfg_v1';
+
+  let filtroKpiAtivo = 'TODOS';
 
   let config = JSON.parse(localStorage.getItem(CFG_KEY)) || {
     nome: 'ArControl Climatização',
@@ -709,13 +1225,16 @@
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
     document.getElementById('tab-' + aba).classList.add('active');
     btn.classList.add('active');
+
+    const fab = document.getElementById('fab-novo-aparelho');
+    if (fab) fab.style.display = aba === 'radar' ? 'flex' : 'none';
   }
 
   function fecharModal(id) {
     document.getElementById(id).classList.remove('open');
   }
 
-  // RADAR & FICHAS
+  // INTERPRETAÇÃO LIVRE DE PERÍODO E PRÉVIA EM TEMPO REAL
   function interpretarPeriodoLocal(valor) {
     const raw = String(valor ?? '').trim();
     const txt = raw.toLowerCase().replace(',', '.');
@@ -756,7 +1275,8 @@
   }
 
   function calcularProximaData(ultimaStr, perfilValor) {
-    const d = new Date(ultimaStr + 'T12:00:00');
+    const baseStr = ultimaStr || new Date().toISOString().split('T')[0];
+    const d = new Date(baseStr + 'T12:00:00');
     const p = interpretarPeriodoLocal(perfilValor);
     if (p.tipo === 'dias') {
       d.setDate(d.getDate() + p.qtd);
@@ -766,14 +1286,45 @@
     return d;
   }
 
+  function atualizarPreviaPeriodo() {
+    const dataBase = document.getElementById('ap-data').value || new Date().toISOString().split('T')[0];
+    const periodoVal = document.getElementById('ap-perfil').value;
+    const pInfo = interpretarPeriodoLocal(periodoVal);
+    const prox = calcularProximaData(dataBase, periodoVal);
+    document.getElementById('previa-periodo-data').textContent = `${prox.toLocaleDateString('pt-BR')} (${pInfo.rotulo})`;
+  }
+
+  function selecionarFiltroKPI(tipo) {
+    filtroKpiAtivo = tipo;
+    document.querySelectorAll('.kpi').forEach(k => {
+      k.classList.toggle('kpi-active', k.dataset.filter === tipo);
+    });
+    const barra = document.getElementById('barra-filtro-ativo');
+    const txt = document.getElementById('txt-filtro-ativo');
+    if (tipo === 'TODOS') {
+      barra.style.display = 'none';
+    } else {
+      barra.style.display = 'flex';
+      txt.textContent = tipo === 'VENCENDO'
+        ? 'Filtro ativo: Vencendo nos próximos 15 dias'
+        : 'Filtro ativo: Preventivas Atrasadas';
+    }
+    renderAparelhos();
+  }
+
+  function toggleMenuCard(id) {
+    const el = document.getElementById('sec-actions-' + id);
+    if (el) el.classList.toggle('open');
+  }
+
   function renderAparelhos() {
     const termo = document.getElementById('busca-aparelho').value.toLowerCase();
     const lista = document.getElementById('lista-aparelhos');
     lista.innerHTML = '';
 
-    let total = aparelhos.length, vencendo = 0, vencidos = 0;
+    let total = aparelhos.length, vencendo = 0, vencidos = 0, exibidos = 0;
     const hoje = new Date();
-    hoje.setHours(0,0,0,0);
+    hoje.setHours(0, 0, 0, 0);
 
     const ordenados = [...aparelhos].sort((a, b) => {
       return calcularProximaData(a.ultimaData, a.perfil) - calcularProximaData(b.ultimaData, b.perfil);
@@ -784,17 +1335,28 @@
       const prox = calcularProximaData(ap.ultimaData, ap.perfil);
       const diffDias = Math.ceil((prox - hoje) / 86400000);
 
+      let statusCategoria = 'EM_DIA';
+      let cardStatusClass = '';
       let badgeHtml = `<span class="badge badge-ok">Em dia (${diffDias}d)</span>`;
+
       if (diffDias < 0) {
         vencidos++;
+        statusCategoria = 'ATRASADOS';
+        cardStatusClass = 'status-late';
         badgeHtml = `<span class="badge badge-late">Atrasado há ${Math.abs(diffDias)}d</span>`;
       } else if (diffDias <= 15) {
         vencendo++;
+        statusCategoria = 'VENCENDO';
+        cardStatusClass = 'status-warn';
         badgeHtml = `<span class="badge badge-warn">Vence em ${diffDias}d</span>`;
       }
 
+      if (filtroKpiAtivo !== 'TODOS' && filtroKpiAtivo !== statusCategoria) return;
+
       const textoBusca = `${ap.cliente} ${ap.ambiente} ${ap.marca} ${ap.gas} ${ap.btus} ${periodoInfo.rotulo}`.toLowerCase();
       if (termo && !textoBusca.includes(termo)) return;
+
+      exibidos++;
 
       const msgWhats = encodeURIComponent(
         `Olá ${ap.cliente}! Aqui é da ${config.nome}. Tudo bem? ` +
@@ -802,32 +1364,44 @@
         `já completou o ciclo de ${periodoInfo.rotulo} desde a última manutenção. ` +
         `Vamos agendar a higienização preventiva para manter o rendimento e a economia de energia?`
       );
-      const telLimpo = ap.whats.replace(/\D/g, '');
+      const telLimpo = (ap.whats || '').replace(/\D/g, '');
 
       const div = document.createElement('div');
-      div.className = 'item-box';
+      div.className = `item-box ${cardStatusClass}`;
       div.innerHTML = `
         <div class="item-top">
-          <div>
-            <div class="item-title">${ap.cliente} — ${ap.ambiente}</div>
-            <div class="item-meta">
-              <strong>${ap.marca}</strong> • ${ap.btus} • <span class="badge badge-info">Gás ${ap.gas}</span> • <strong>Ciclo: ${periodoInfo.rotulo}</strong><br/>
-              Última: ${ap.ultimaData.split('-').reverse().join('/')} | Próxima: <strong>${prox.toLocaleDateString('pt-BR')}</strong>
-              ${ap.obs ? `<br/><em>Obs: ${ap.obs}</em>` : ''}
-            </div>
+          <div style="min-width:0;">
+            <div class="item-title">${ap.cliente}</div>
+            <div class="item-sub">${ap.ambiente} • ${ap.marca}</div>
           </div>
           ${badgeHtml}
         </div>
+        <div class="item-tags">
+          <span class="badge badge-info">${ap.btus}</span>
+          <span class="badge badge-info">Gás ${ap.gas}</span>
+          <span class="badge badge-info">Ciclo: ${periodoInfo.rotulo}</span>
+        </div>
+        <div class="item-meta">
+          Última: <strong>${ap.ultimaData.split('-').reverse().join('/')}</strong> • Próxima: <strong style="color:var(--navy);">${prox.toLocaleDateString('pt-BR')}</strong>
+          ${ap.obs ? `<br/><em>Obs: ${ap.obs}</em>` : ''}
+        </div>
         <div class="item-actions">
-          <a href="https://wa.me/55${telLimpo}?text=${msgWhats}" target="_blank" class="btn btn-success btn-sm" style="text-decoration:none;">📲 Lembrar Cliente</a>
-          <button class="btn btn-outline btn-sm" onclick="renovarCiclo('${ap.id}')">✅ Fiz Hoje</button>
-          <button class="btn btn-outline btn-sm" onclick="puxarParaLaudo('${ap.id}')">📋 Laudo</button>
-          <button class="btn btn-outline btn-sm" onclick="editarAparelho('${ap.id}')">✏️</button>
-          <button class="btn btn-danger btn-sm" onclick="excluirAparelho('${ap.id}')">🗑️</button>
+          <a href="https://wa.me/55${telLimpo}?text=${msgWhats}" target="_blank" class="btn btn-success btn-sm" style="text-decoration:none;width:100%;">📲 Lembrar</a>
+          <button class="btn btn-outline btn-sm" style="width:100%;" onclick="renovarCiclo('${ap.id}')">✅ Fiz Hoje</button>
+          <button class="btn btn-outline btn-sm" onclick="toggleMenuCard('${ap.id}')" title="Mais ações">•••</button>
+        </div>
+        <div class="secondary-actions" id="sec-actions-${ap.id}">
+          <button class="btn btn-outline btn-sm" style="width:100%;" onclick="puxarParaLaudo('${ap.id}')">📋 Laudo</button>
+          <button class="btn btn-outline btn-sm" style="width:100%;" onclick="editarAparelho('${ap.id}')">✏️ Editar</button>
+          <button class="btn btn-danger btn-sm" style="width:100%;" onclick="excluirAparelho('${ap.id}')">🗑️ Excluir</button>
         </div>
       `;
       lista.appendChild(div);
     });
+
+    if (exibidos === 0) {
+      lista.innerHTML = `<div style="text-align:center;padding:24px 12px;color:var(--muted);font-size:13px;">Nenhum aparelho encontrado neste filtro.</div>`;
+    }
 
     document.getElementById('kpi-total').textContent = total;
     document.getElementById('kpi-vencer').textContent = vencendo;
@@ -844,6 +1418,7 @@
     document.getElementById('ap-marca').value = '';
     document.getElementById('ap-data').value = new Date().toISOString().split('T')[0];
     document.getElementById('ap-obs').value = '';
+    atualizarPreviaPeriodo();
     document.getElementById('modal-aparelho').classList.add('open');
   }
 
@@ -861,6 +1436,7 @@
     document.getElementById('ap-gas').value = ap.gas;
     document.getElementById('ap-data').value = ap.ultimaData;
     document.getElementById('ap-obs').value = ap.obs || '';
+    atualizarPreviaPeriodo();
     document.getElementById('modal-aparelho').classList.add('open');
   }
 
@@ -898,6 +1474,9 @@
     ap.ultimaData = new Date().toISOString().split('T')[0];
     localStorage.setItem(STORAGE_KEY, JSON.stringify(aparelhos));
     renderAparelhos();
+    if (confirm(`Ciclo de ${ap.cliente} renovado para hoje! Deseja abrir o Laudo Técnico deste aparelho agora?`)) {
+      puxarParaLaudo(id);
+    }
   }
 
   function excluirAparelho(id) {
@@ -941,11 +1520,17 @@
     const det = document.getElementById('btu-detalhe').textContent;
     const val = document.getElementById('btu-valor').value;
 
-    let msg = `Olá ${cli}! Segue o dimensionamento técnico realizado pela *${config.nome}*:\n\n` +
-              `❄️ *Aparelho Recomendado:* Split Inverter ${btu}\n` +
-              `📐 *Base:* ${det}\n`;
-    if (val) msg += `💰 *Investimento Instalação Padrão:* R$ ${parseFloat(val).toFixed(2).replace('.', ',')}\n`;
-    msg += `\nQualquer dúvida fico à disposição!`;
+    let msg = `Olá ${cli}! Segue o dimensionamento técnico realizado pela *${config.nome}*:
+
+` +
+              `❄️ *Aparelho Recomendado:* Split Inverter ${btu}
+` +
+              `📐 *Base:* ${det}
+`;
+    if (val) msg += `💰 *Investimento Instalação Padrão:* R$ ${parseFloat(val).toFixed(2).replace('.', ',')}
+`;
+    msg += `
+Qualquer dúvida fico à disposição!`;
 
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
   }
@@ -985,10 +1570,10 @@
     const checks = Array.from(document.querySelectorAll('#ld-checklist input:checked')).map(c => c.value);
 
     const html = `
-      <div style="border:2px solid #0284c7; padding:20px; border-radius:10px; font-family:Arial,sans-serif;">
-        <div style="display:flex; justify-content:space-between; border-bottom:2px solid #38bdf8; padding-bottom:10px; margin-bottom:14px;">
+      <div style="border:2px solid #0f172a; padding:22px; border-radius:12px; font-family:Arial,sans-serif;">
+        <div style="display:flex; justify-content:space-between; border-bottom:2px solid #0284c7; padding-bottom:12px; margin-bottom:14px;">
           <div>
-            <h2 style="margin:0; color:#0369a1;">${config.nome}</h2>
+            <h2 style="margin:0; color:#0f172a;">${config.nome}</h2>
             <div style="font-size:12px; color:#475569;">${config.cidade} ${config.tel ? '• ' + config.tel : ''}</div>
           </div>
           <div style="text-align:right;">
@@ -999,24 +1584,24 @@
         <p style="margin:6px 0; font-size:13px;"><strong>Cliente:</strong> ${cli}</p>
         <p style="margin:6px 0; font-size:13px;"><strong>Equipamento / Ambiente:</strong> ${equip}</p>
         <p style="margin:6px 0; font-size:13px;"><strong>Serviço Realizado:</strong> ${serv} ${val ? '— <strong>Valor: R$ ' + parseFloat(val).toFixed(2).replace('.', ',') + '</strong>' : ''}</p>
-        <h4 style="margin:14px 0 6px; color:#0369a1;">Procedimentos Executados:</h4>
+        <h4 style="margin:14px 0 6px; color:#0f172a;">Procedimentos Executados:</h4>
         <ul style="font-size:12px; line-height:1.6; padding-left:18px;">
           ${checks.map(c => `<li>${c}</li>`).join('')}
         </ul>
         ${(fotosLaudo.antes || fotosLaudo.depois) ? `
-          <h4 style="margin:14px 0 8px; color:#0369a1;">Registro Fotográfico:</h4>
+          <h4 style="margin:14px 0 8px; color:#0f172a;">Registro Fotográfico:</h4>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-            <div style="text-align:center; border:1px solid #bae6fd; padding:8px; border-radius:8px;">
-              <div style="font-size:11px; font-weight:bold; margin-bottom:4px; color:#0369a1;">ANTES</div>
+            <div style="text-align:center; border:1px solid #cbd5e1; padding:8px; border-radius:8px;">
+              <div style="font-size:11px; font-weight:bold; margin-bottom:4px; color:#0f172a;">ANTES</div>
               ${fotosLaudo.antes ? `<img src="${fotosLaudo.antes}" style="max-width:100%; max-height:190px; border-radius:6px;" />` : '<div style="padding:40px; color:#94a3b8; font-size:11px;">Sem foto</div>'}
             </div>
-            <div style="text-align:center; border:1px solid #bae6fd; padding:8px; border-radius:8px;">
-              <div style="font-size:11px; font-weight:bold; margin-bottom:4px; color:#0369a1;">DEPOIS</div>
+            <div style="text-align:center; border:1px solid #cbd5e1; padding:8px; border-radius:8px;">
+              <div style="font-size:11px; font-weight:bold; margin-bottom:4px; color:#0f172a;">DEPOIS</div>
               ${fotosLaudo.depois ? `<img src="${fotosLaudo.depois}" style="max-width:100%; max-height:190px; border-radius:6px;" />` : '<div style="padding:40px; color:#94a3b8; font-size:11px;">Sem foto</div>'}
             </div>
           </div>
         ` : ''}
-        ${obs ? `<p style="margin-top:14px; font-size:12px; background:#f0f9ff; padding:10px; border-radius:6px;"><strong>Observações:</strong> ${obs}</p>` : ''}
+        ${obs ? `<p style="margin-top:14px; font-size:12px; background:#f8fafc; border:1px solid #e2e8f0; padding:10px; border-radius:6px;"><strong>Observações:</strong> ${obs}</p>` : ''}
         <div style="margin-top:26px; text-align:center; font-size:11px; color:#64748b;">
           _____________________________________________<br/>
           Responsável Técnico — ${config.nome}
@@ -1031,10 +1616,16 @@
     const cli = document.getElementById('ld-cliente').value.trim() || 'Cliente';
     const equip = document.getElementById('ld-equip').value.trim() || 'Ar-condicionado';
     const serv = document.getElementById('ld-servico').value;
-    const msg = `Olá ${cli}! Concluímos o atendimento técnico pela *${config.nome}*:\n\n` +
-                `❄️ *Equipamento:* ${equip}\n` +
-                `🛠️ *Serviço:* ${serv}\n` +
-                `✅ *Status:* Testado e operando dentro dos parâmetros normais.\n\n` +
+    const msg = `Olá ${cli}! Concluímos o atendimento técnico pela *${config.nome}*:
+
+` +
+                `❄️ *Equipamento:* ${equip}
+` +
+                `🛠️ *Serviço:* ${serv}
+` +
+                `✅ *Status:* Testado e operando dentro dos parâmetros normais.
+
+` +
                 `Estou enviando o Laudo Técnico em PDF com as fotos do antes e depois logo abaixo!`;
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
   }
@@ -1053,6 +1644,7 @@
     }).forEach(e => {
       const div = document.createElement('div');
       div.className = 'item-box';
+      div.style.borderLeftColor = 'var(--primary)';
       div.innerHTML = `
         <div class="item-top">
           <div class="item-title">${e.cod}</div>
