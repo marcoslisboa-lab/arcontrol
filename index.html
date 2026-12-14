@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0284c7" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>POLACO — Climatização & Manutenção</title>
+  <title>ArControl — Climatização & Manutenção</title>
   <style>
     :root {
       --bg: #f0f9ff;
@@ -32,68 +32,38 @@
       position: fixed; inset: 0; z-index: 9999;
       background: linear-gradient(145deg, #e0f2fe 0%, #38bdf8 55%, #0284c7 100%);
       display: flex; align-items: center; justify-content: center; padding: 20px;
-      overflow-y: auto;
     }
     .lock-card {
       background: #fff; border-radius: 20px; max-width: 400px; width: 100%;
-      padding: 26px 20px; text-align: center; box-shadow: 0 20px 40px rgba(2, 132, 199, 0.25);
+      padding: 28px 22px; text-align: center; box-shadow: 0 20px 40px rgba(2, 132, 199, 0.25);
       border: 1px solid #bae6fd;
     }
     .lock-logo {
-      width: 68px; height: 68px; border-radius: 15px; margin: 0 auto 12px;
-      background: #0f172a;
+      width: 60px; height: 60px; border-radius: 15px; margin: 0 auto 12px;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
       display: flex; align-items: center; justify-content: center;
-      color: #fff; font-weight: 800; font-size: 26px; overflow: hidden;
+      color: #fff; font-weight: 800; font-size: 26px;
       box-shadow: 0 6px 14px rgba(2, 132, 199, 0.3);
     }
-    .lock-logo img { width: 100%; height: 100%; object-fit: contain; }
     .lock-title { font-size: 22px; font-weight: 800; color: var(--navy); }
-    .lock-sub { font-size: 13px; color: var(--muted); margin: 6px 0 16px; line-height: 1.4; }
+    .lock-sub { font-size: 13px; color: var(--muted); margin: 6px 0 18px; line-height: 1.4; }
     .lock-input {
       width: 100%; padding: 13px; border: 2px solid #bae6fd; border-radius: 12px;
       font-size: 16px; font-weight: 700; text-align: center; text-transform: uppercase;
-      letter-spacing: 1px; margin-bottom: 10px; outline: none; background: #f0f9ff;
+      letter-spacing: 1px; margin-bottom: 12px; outline: none; background: #f0f9ff;
     }
     .lock-input:focus { border-color: var(--primary); background: #fff; }
     .lock-msg { font-size: 12px; margin-top: 10px; min-height: 18px; font-weight: 600; }
     .lock-device {
-      margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border);
+      margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border);
       font-size: 11px; color: var(--muted);
-    }
-
-    /* FAIXA DE CONTAGEM REGRESSIVA DO TESTE (ÚLTIMOS 5 DIAS) */
-    #trial-banner {
-      display: none;
-      background: linear-gradient(90deg, #fef3c7 0%, #fde68a 100%);
-      border-bottom: 1px solid #f59e0b;
-      color: #78350f;
-      padding: 9px 14px;
-      font-size: 12px;
-      font-weight: 600;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    #trial-banner.show { display: flex; }
-    .trial-btn {
-      background: #d97706;
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 6px 11px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25);
     }
 
     /* Header */
     header {
       background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
       color: #fff;
-      padding: 14px 16px;
+      padding: 16px 18px;
       position: sticky;
       top: 0;
       z-index: 50;
@@ -101,38 +71,19 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 10px; }
     .brand-icon {
-      height: 50px;
-      min-width: 50px;
-      max-width: 125px;
-      border-radius: 10px;
-      background: #0f172a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 18px;
-      color: #ffffff;
-      overflow: hidden;
-      flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      width: 38px; height: 38px; border-radius: 10px;
+      background: #ffffff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 18px; color: #0284c7;
     }
-    .brand-icon img {
-      height: 100%;
-      width: auto;
-      max-width: 100%;
-      object-fit: contain;
-      display: block;
-    }
-    .brand-title { font-size: 19px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.15; }
-    .brand-sub { font-size: 11.5px; color: #e0f2fe; margin-top: 2px; line-height: 1.25; }
+    .brand-title { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
+    .brand-sub { font-size: 11px; color: #e0f2fe; }
     .btn-config {
       background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4);
-      color: #fff; padding: 7px 11px; border-radius: 9px; font-size: 12px; font-weight: 600;
-      cursor: pointer; flex-shrink: 0;
+      color: #fff; padding: 7px 11px; border-radius: 9px; font-size: 12px; font-weight: 600; cursor: pointer;
     }
 
     /* Container */
@@ -171,21 +122,6 @@
     .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
     .btn-danger { background: #fee2e2; color: var(--danger); }
     .btn-sm { padding: 7px 11px; font-size: 12px; width: auto; margin-top: 0; border-radius: 8px; }
-
-    /* Cards de Planos de Pagamento */
-    .plan-box {
-      border: 1.5px solid #bae6fd; border-radius: 12px; padding: 12px; margin-top: 10px;
-      background: #f8fafc; text-align: left;
-    }
-    .plan-box.destaque {
-      border-color: #16a34a; background: #f0fdf4;
-    }
-    .plan-tag {
-      display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase;
-      background: #16a34a; color: #fff; padding: 2px 7px; border-radius: 6px; margin-bottom: 4px;
-    }
-    .plan-price { font-size: 18px; font-weight: 800; color: var(--text); }
-    .plan-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
     /* KPI / Radar */
     .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
@@ -275,23 +211,12 @@
 <!-- TELA DE BLOQUEIO POR LICENÇA / VÍNCULO DE DISPOSITIVO -->
 <div id="lock-screen">
   <div class="lock-card">
-    <div class="lock-logo" id="lock-logo-box">❄️</div>
-    <div class="lock-title" id="lock-title-txt">POLACO</div>
+    <div class="lock-logo">❄️</div>
+    <div class="lock-title">ArControl</div>
     <div class="lock-sub">Insira sua chave de licença para liberar o sistema e vincular este aparelho.</div>
     <input type="text" id="lic-input" class="lock-input" placeholder="EX: AR-TESTE-01" />
     <button class="btn btn-primary" id="btn-ativar" onclick="ativarLicenca()">🔓 Liberar Acesso</button>
     <div id="lic-msg" class="lock-msg"></div>
-
-    <!-- BLOCO DE PAGAMENTO EXIBIDO QUANDO O TESTE EXPIRA -->
-    <div id="lock-pay-box" style="display:none; margin-top:14px; padding-top:12px; border-top:1px solid var(--border); text-align:left;">
-      <div style="font-size:12px; font-weight:700; color:var(--navy); text-align:center; margin-bottom:6px;">
-        Deseja liberar sua licença definitiva agora?
-      </div>
-      <button class="btn btn-success btn-sm" style="width:100%; padding:10px;" onclick="abrirModalPagamento()">
-        💳 Ver Opções de Ativação (À Vista ou 2x)
-      </button>
-    </div>
-
     <div class="lock-device">
       ID deste dispositivo: <strong id="lbl-device-id">---</strong>
     </div>
@@ -300,20 +225,14 @@
 
 <header>
   <div class="brand">
-    <div class="brand-icon" id="hdr-logo-box">❄️</div>
+    <div class="brand-icon">❄️</div>
     <div>
-      <div class="brand-title" id="hdr-empresa">POLACO</div>
-      <div class="brand-sub" id="hdr-sub">Instalação, Higienização e Manutenção</div>
+      <div class="brand-title" id="hdr-empresa">ArControl</div>
+      <div class="brand-sub" id="hdr-sub">Climatização & Manutenção Técnica</div>
     </div>
   </div>
   <button class="btn-config" onclick="abrirConfig()">⚙️ Meus Dados</button>
 </header>
-
-<!-- FAIXA DE AVISO NOS ÚLTIMOS 5 DIAS DO TESTE -->
-<div id="trial-banner">
-  <span id="trial-banner-txt">⏳ Período de teste: faltam X dias.</span>
-  <button class="trial-btn" onclick="abrirModalPagamento()">Ativar Definitivo</button>
-</div>
 
 <main>
   <!-- ABA 1: RADAR PREVENTIVO & CLIENTES -->
@@ -512,11 +431,15 @@
         <input type="tel" id="ap-whats" placeholder="14999998888" />
       </div>
       <div>
-        <label>Perfil do Local</label>
-        <select id="ap-perfil">
-          <option value="6">Residencial (Ciclo 6 meses)</option>
-          <option value="3">Comercial / Clínica (Ciclo 3 meses)</option>
-        </select>
+        <label>Perfil / Período do Local</label>
+        <input type="text" id="ap-perfil" list="lista-periodos-local" placeholder="Ex: 6 meses, 3 meses, 45 dias, 2 semanas" value="6 meses" />
+        <datalist id="lista-periodos-local">
+          <option value="6 meses">Residencial (6 meses)</option>
+          <option value="3 meses">Comercial / Clínica (3 meses)</option>
+          <option value="45 dias">45 dias</option>
+          <option value="30 dias">30 dias</option>
+          <option value="2 semanas">2 semanas</option>
+        </datalist>
       </div>
     </div>
     <div class="grid-2">
@@ -558,63 +481,25 @@
   </div>
 </div>
 
-<!-- MODAL CONFIGURAÇÕES DO TÉCNICO (MARCA TRAVADA NO CÓDIGO) -->
+<!-- MODAL CONFIGURAÇÕES DO TÉCNICO -->
 <div class="modal-backdrop" id="modal-config">
   <div class="modal-box">
     <div class="card-title">
-      <span>⚙️ Dados de Contato & Licença</span>
+      <span>⚙️ Dados do Técnico & Licença</span>
       <button class="btn-sm btn-danger" onclick="fecharModal('modal-config')">✕</button>
     </div>
-
-    <div style="display:flex; align-items:center; gap:10px; padding:10px; background:#f0f9ff; border:1px solid var(--border); border-radius:10px; margin-bottom:6px;">
-      <div class="brand-icon" id="cfg-fixed-logo" style="height:42px; min-width:42px;">❄️</div>
-      <div>
-        <div style="font-weight:800; font-size:14px; color:var(--navy);" id="cfg-fixed-nome">POLACO</div>
-        <div style="font-size:11px; color:var(--muted);" id="cfg-fixed-sub">Instalação, Higienização e Manutenção</div>
-      </div>
-    </div>
-
+    <label>Nome Comercial / Técnico</label>
+    <input type="text" id="cfg-nome" placeholder="Ex: Silva Climatização" />
     <label>Telefone / WhatsApp Comercial</label>
     <input type="text" id="cfg-tel" placeholder="Ex: (14) 99999-0000" />
-    <label>Cidade / Região de Atendimento (Sai no Laudo PDF)</label>
+    <label>Cidade / Região de Atendimento</label>
     <input type="text" id="cfg-cidade" placeholder="Ex: Conchas e Região - SP" />
-    <button class="btn btn-primary" onclick="salvarConfig()">Salvar Contato</button>
+    <button class="btn btn-primary" onclick="salvarConfig()">Salvar Configurações</button>
 
     <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border); font-size:12px; color:var(--muted);">
       <div><strong>Licença Ativa:</strong> <span id="info-lic-chave">---</span></div>
       <div><strong>Dispositivo Vinculado:</strong> <span id="info-lic-dev">---</span></div>
-      <div id="info-lic-validade" style="margin-top:2px;"></div>
       <button class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="trocarChaveLocal()">🔑 Desvincular Chave neste Aparelho</button>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL DE ATIVAÇÃO DEFINITIVA / PAGAMENTO -->
-<div class="modal-backdrop" id="modal-pagamento" style="z-index: 10000;">
-  <div class="modal-box">
-    <div class="card-title">
-      <span>🔓 Ativar Licença Definitiva</span>
-      <button class="btn-sm btn-danger" onclick="fecharModal('modal-pagamento')">✕</button>
-    </div>
-    <p style="font-size:13px; color:var(--muted); line-height:1.45;">
-      Libere o uso ilimitado do aplicativo exclusivo <strong>POLACO</strong> no seu aparelho, sem mensalidades, mantendo todos os seus clientes e fichas já cadastrados:
-    </p>
-
-    <div class="plan-box destaque">
-      <span class="plan-tag">Melhor Opção • Economize R$ 50</span>
-      <div class="plan-price">R$ 250,00 <span style="font-size:13px; font-weight:600; color:#166534;">à vista no PIX</span></div>
-      <div class="plan-desc">Pagamento único com liberação imediata da licença definitiva.</div>
-      <button class="btn btn-success" style="margin-top:10px;" onclick="escolherPlano('PIX')">
-        ⚡ Ativar à Vista (R$ 250,00 PIX)
-      </button>
-    </div>
-
-    <div class="plan-box">
-      <div class="plan-price">2x de R$ 150,00 <span style="font-size:13px; font-weight:600; color:var(--muted);">no cartão</span></div>
-      <div class="plan-desc">Total R$ 300,00 • Receba o link de pagamento parcelado no WhatsApp.</div>
-      <button class="btn btn-primary" style="margin-top:10px;" onclick="escolherPlano('CARTAO')">
-        💳 Pagar em 2x de R$ 150,00
-      </button>
     </div>
   </div>
 </div>
@@ -623,21 +508,6 @@
 <div id="print-laudo"></div>
 
 <script>
-  // =========================================================================
-  // IDENTIDADE VISUAL FIXA DO CLIENTE & CONFIGURAÇÃO COMERCIAL
-  // =========================================================================
-  const MARCA_FIXA = {
-    nome: "POLACO",
-    subtitulo: "Instalação, Higienização e Manutenção",
-    logo: "./logo.png"
-  };
-
-  const COMERCIAL = {
-    whatsSuporte: "5514991321870", // Seu WhatsApp com 55 + DDD
-    linkPix: "",                   // Opcional: cole aqui um link de cobrança PIX se quiser abrir direto
-    linkCartao2x: ""               // Opcional: cole aqui seu link Mercado Pago 2x de R$ 150 se quiser abrir direto
-  };
-
   // =========================================================================
   // CONFIGURAÇÃO DO FIREBASE REALTIME DATABASE (LICENCIAMENTO POR DISPOSITIVO)
   // =========================================================================
@@ -665,38 +535,6 @@
     el.style.color = erro ? "#dc2626" : "#16a34a";
   }
 
-  function atualizarFaixaTeste(expiraEm, dataBaseAgora = new Date()) {
-    const banner = document.getElementById("trial-banner");
-    const txt = document.getElementById("trial-banner-txt");
-    const infoVal = document.getElementById("info-lic-validade");
-
-    if (!expiraEm) {
-      banner.classList.remove("show");
-      if (infoVal) infoVal.innerHTML = `<strong>Validade:</strong> Licença Definitiva`;
-      return;
-    }
-
-    const dataBr = expiraEm.split("-").reverse().join("/");
-    if (infoVal) infoVal.innerHTML = `<strong>Período de Teste até:</strong> ${dataBr}`;
-
-    const limite = new Date(expiraEm + "T23:59:59");
-    const diffMs = limite - dataBaseAgora;
-    const diasRestantes = Math.ceil(diffMs / 86400000);
-
-    // Exibe a faixa apenas quando faltarem 5 dias ou menos
-    if (diasRestantes >= 0 && diasRestantes <= 5) {
-      let msgDias = "";
-      if (diasRestantes === 0) msgDias = "Seu período de teste encerra HOJE";
-      else if (diasRestantes === 1) msgDias = "Teste gratuito: falta 1 dia (até " + dataBr + ")";
-      else msgDias = `Teste gratuito: faltam ${diasRestantes} dias (até ${dataBr})`;
-
-      txt.textContent = "⏳ " + msgDias;
-      banner.classList.add("show");
-    } else {
-      banner.classList.remove("show");
-    }
-  }
-
   async function verificarLicencaNoServidor(chave, isAtivacaoManual = false) {
     const chaveLimpa = (chave || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
     if (!chaveLimpa) {
@@ -722,23 +560,9 @@
 
       if (dados.ativa !== true) {
         setMsgLic("Esta licença foi desativada ou expirou.");
-        document.getElementById("lock-pay-box").style.display = "block";
         localStorage.removeItem(LIC_SAVED_KEY);
         if (btn) btn.disabled = false;
         return false;
-      }
-
-      const dataServidorHeader = resp.headers.get("Date");
-      const agora = dataServidorHeader ? new Date(dataServidorHeader) : new Date();
-      if (dados.expiraEm) {
-        const limite = new Date(dados.expiraEm + "T23:59:59");
-        if (agora > limite) {
-          setMsgLic("Período de teste encerrado em " + dados.expiraEm.split("-").reverse().join("/") + ".");
-          document.getElementById("lock-pay-box").style.display = "block";
-          localStorage.removeItem(LIC_SAVED_KEY);
-          if (btn) btn.disabled = false;
-          return false;
-        }
       }
 
       if (dados.deviceId && dados.deviceId !== "" && dados.deviceId !== DEVICE_ID) {
@@ -754,32 +578,23 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             deviceId: DEVICE_ID,
-            ativadoEm: agora.toISOString()
+            ativadoEm: new Date().toISOString()
           })
         });
       }
 
       localStorage.setItem(LIC_SAVED_KEY, JSON.stringify({
         chave: chaveLimpa,
-        cliente: dados.cliente || "",
-        expiraEm: dados.expiraEm || ""
+        cliente: dados.cliente || ""
       }));
 
-      liberarInterface(chaveLimpa, dados.expiraEm || "", agora);
+      liberarInterface(chaveLimpa);
       return true;
 
     } catch (err) {
       const salva = JSON.parse(localStorage.getItem(LIC_SAVED_KEY) || "null");
       if (!isAtivacaoManual && salva && salva.chave === chaveLimpa) {
-        const agoraLocal = new Date();
-        if (salva.expiraEm && agoraLocal > new Date(salva.expiraEm + "T23:59:59")) {
-          setMsgLic("Período de teste encerrado em " + salva.expiraEm.split("-").reverse().join("/") + ".");
-          document.getElementById("lock-pay-box").style.display = "block";
-          localStorage.removeItem(LIC_SAVED_KEY);
-          if (btn) btn.disabled = false;
-          return false;
-        }
-        liberarInterface(chaveLimpa, salva.expiraEm || "", agoraLocal);
+        liberarInterface(chaveLimpa);
         return true;
       }
       setMsgLic("Sem conexão para validar a chave. Verifique a internet.");
@@ -793,33 +608,10 @@
     verificarLicencaNoServidor(val, true);
   }
 
-  function liberarInterface(chave, expiraEm = "", dataAgora = new Date()) {
+  function liberarInterface(chave) {
     document.getElementById("lock-screen").style.display = "none";
     document.getElementById("info-lic-chave").textContent = chave;
     document.getElementById("info-lic-dev").textContent = DEVICE_ID;
-    atualizarFaixaTeste(expiraEm, dataAgora);
-  }
-
-  function abrirModalPagamento() {
-    document.getElementById("modal-pagamento").classList.add("open");
-  }
-
-  function escolherPlano(tipo) {
-    if (tipo === "PIX") {
-      if (COMERCIAL.linkPix) {
-        window.open(COMERCIAL.linkPix, "_blank");
-        return;
-      }
-      const msg = `Olá Marcos! Quero ativar a licença definitiva do aplicativo *${MARCA_FIXA.nome}* na opção *R$ 250,00 à vista no PIX*. Pode me passar a chave PIX?`;
-      window.open(`https://wa.me/${COMERCIAL.whatsSuporte}?text=${encodeURIComponent(msg)}`, "_blank");
-    } else {
-      if (COMERCIAL.linkCartao2x) {
-        window.open(COMERCIAL.linkCartao2x, "_blank");
-        return;
-      }
-      const msg = `Olá Marcos! Quero ativar a licença definitiva do aplicativo *${MARCA_FIXA.nome}* na opção *2x de R$ 150,00 no cartão*. Pode me enviar o link de pagamento?`;
-      window.open(`https://wa.me/${COMERCIAL.whatsSuporte}?text=${encodeURIComponent(msg)}`, "_blank");
-    }
   }
 
   function trocarChaveLocal() {
@@ -832,7 +624,7 @@
     const salva = JSON.parse(localStorage.getItem(LIC_SAVED_KEY) || "null");
     if (salva && salva.chave) {
       document.getElementById("lic-input").value = salva.chave;
-      liberarInterface(salva.chave, salva.expiraEm || "", new Date());
+      liberarInterface(salva.chave);
       verificarLicencaNoServidor(salva.chave, false).then(ok => {
         if (!ok) {
           document.getElementById("lock-screen").style.display = "flex";
@@ -842,12 +634,13 @@
   })();
 
   // =========================================================================
-  // DADOS DO APLICATIVO
+  // DADOS DO APLICATIVO ARCONTROL
   // =========================================================================
   const STORAGE_KEY = 'arcontrol_aparelhos_v1';
   const CFG_KEY = 'arcontrol_cfg_v1';
 
   let config = JSON.parse(localStorage.getItem(CFG_KEY)) || {
+    nome: 'ArControl Climatização',
     tel: '',
     cidade: 'Atendimento Especializado'
   };
@@ -857,7 +650,7 @@
       id: '1',
       cliente: 'Clínica Bem Estar (Exemplo)',
       whats: '14999990000',
-      perfil: '3',
+      perfil: '3 meses',
       ambiente: 'Recepção Principal',
       marca: 'Samsung WindFree',
       btus: '18.000 BTUs',
@@ -889,33 +682,25 @@
   let fotosLaudo = { antes: '', depois: '' };
 
   function aplicarConfig() {
-    document.title = `${MARCA_FIXA.nome} — Climatização & Manutenção`;
-    document.getElementById('hdr-empresa').textContent = MARCA_FIXA.nome;
-    document.getElementById('hdr-sub').textContent = MARCA_FIXA.subtitulo;
-    document.getElementById('lock-title-txt').textContent = MARCA_FIXA.nome;
-    document.getElementById('cfg-fixed-nome').textContent = MARCA_FIXA.nome;
-    document.getElementById('cfg-fixed-sub').textContent = MARCA_FIXA.subtitulo;
-
-    if (MARCA_FIXA.logo) {
-      const imgTag = `<img src="${MARCA_FIXA.logo}" alt="${MARCA_FIXA.nome}" onerror="this.parentElement.textContent='❄️'" />`;
-      document.getElementById('hdr-logo-box').innerHTML = imgTag;
-      document.getElementById('lock-logo-box').innerHTML = imgTag;
-      document.getElementById('cfg-fixed-logo').innerHTML = imgTag;
-    }
+    document.getElementById('hdr-empresa').textContent = config.nome || 'ArControl';
+    document.getElementById('hdr-sub').textContent = config.cidade || 'Climatização & Manutenção';
   }
 
   function abrirConfig() {
-    document.getElementById('cfg-tel').value = config.tel || '';
-    document.getElementById('cfg-cidade').value = config.cidade || '';
+    document.getElementById('cfg-nome').value = config.nome;
+    document.getElementById('cfg-tel').value = config.tel;
+    document.getElementById('cfg-cidade').value = config.cidade;
     document.getElementById('modal-config').classList.add('open');
   }
 
   function salvarConfig() {
     config = {
+      nome: document.getElementById('cfg-nome').value.trim() || 'ArControl Climatização',
       tel: document.getElementById('cfg-tel').value.trim(),
       cidade: document.getElementById('cfg-cidade').value.trim()
     };
     localStorage.setItem(CFG_KEY, JSON.stringify(config));
+    aplicarConfig();
     fecharModal('modal-config');
   }
 
@@ -931,9 +716,53 @@
   }
 
   // RADAR & FICHAS
-  function calcularProximaData(ultimaStr, meses) {
+  function interpretarPeriodoLocal(valor) {
+    const raw = String(valor ?? '').trim();
+    const txt = raw.toLowerCase().replace(',', '.');
+    if (!txt) return { tipo: 'meses', qtd: 6, rotulo: '6 meses' };
+
+    if (txt === '6' || txt.includes('residencial')) {
+      return { tipo: 'meses', qtd: 6, rotulo: '6 meses' };
+    }
+    if (txt === '3' || txt.includes('comercial') || txt.includes('clínica') || txt.includes('clinica')) {
+      return { tipo: 'meses', qtd: 3, rotulo: '3 meses' };
+    }
+
+    const match = txt.match(/(\d+(?:\.\d+)?)/);
+    const num = match ? parseFloat(match[1]) : NaN;
+    if (isNaN(num) || num <= 0) {
+      return { tipo: 'meses', qtd: 6, rotulo: raw || '6 meses' };
+    }
+
+    if (txt.includes('semana')) {
+      return { tipo: 'dias', qtd: Math.max(1, Math.round(num * 7)), rotulo: raw };
+    }
+    if (txt.includes('dia')) {
+      return { tipo: 'dias', qtd: Math.max(1, Math.round(num)), rotulo: raw };
+    }
+    if (txt.includes('ano')) {
+      return { tipo: 'meses', qtd: Math.max(1, Math.round(num * 12)), rotulo: raw };
+    }
+    if (txt.includes('mês') || txt.includes('mes')) {
+      return { tipo: 'meses', qtd: Math.max(1, Math.round(num)), rotulo: raw };
+    }
+
+    if (num >= 20) {
+      const dias = Math.round(num);
+      return { tipo: 'dias', qtd: dias, rotulo: `${dias} dias` };
+    }
+    const meses = Math.round(num);
+    return { tipo: 'meses', qtd: meses, rotulo: `${meses} ${meses === 1 ? 'mês' : 'meses'}` };
+  }
+
+  function calcularProximaData(ultimaStr, perfilValor) {
     const d = new Date(ultimaStr + 'T12:00:00');
-    d.setMonth(d.getMonth() + parseInt(meses));
+    const p = interpretarPeriodoLocal(perfilValor);
+    if (p.tipo === 'dias') {
+      d.setDate(d.getDate() + p.qtd);
+    } else {
+      d.setMonth(d.getMonth() + p.qtd);
+    }
     return d;
   }
 
@@ -951,6 +780,7 @@
     });
 
     ordenados.forEach(ap => {
+      const periodoInfo = interpretarPeriodoLocal(ap.perfil);
       const prox = calcularProximaData(ap.ultimaData, ap.perfil);
       const diffDias = Math.ceil((prox - hoje) / 86400000);
 
@@ -963,13 +793,13 @@
         badgeHtml = `<span class="badge badge-warn">Vence em ${diffDias}d</span>`;
       }
 
-      const textoBusca = `${ap.cliente} ${ap.ambiente} ${ap.marca} ${ap.gas} ${ap.btus}`.toLowerCase();
+      const textoBusca = `${ap.cliente} ${ap.ambiente} ${ap.marca} ${ap.gas} ${ap.btus} ${periodoInfo.rotulo}`.toLowerCase();
       if (termo && !textoBusca.includes(termo)) return;
 
       const msgWhats = encodeURIComponent(
-        `Olá ${ap.cliente}! Aqui é da ${MARCA_FIXA.nome}. Tudo bem? ` +
+        `Olá ${ap.cliente}! Aqui é da ${config.nome}. Tudo bem? ` +
         `Pelo nosso controle técnico, o ar-condicionado *${ap.marca} (${ap.btus})* do ambiente *${ap.ambiente}* ` +
-        `já completou o ciclo de ${ap.perfil} meses desde a última manutenção. ` +
+        `já completou o ciclo de ${periodoInfo.rotulo} desde a última manutenção. ` +
         `Vamos agendar a higienização preventiva para manter o rendimento e a economia de energia?`
       );
       const telLimpo = ap.whats.replace(/\D/g, '');
@@ -981,7 +811,7 @@
           <div>
             <div class="item-title">${ap.cliente} — ${ap.ambiente}</div>
             <div class="item-meta">
-              <strong>${ap.marca}</strong> • ${ap.btus} • <span class="badge badge-info">Gás ${ap.gas}</span><br/>
+              <strong>${ap.marca}</strong> • ${ap.btus} • <span class="badge badge-info">Gás ${ap.gas}</span> • <strong>Ciclo: ${periodoInfo.rotulo}</strong><br/>
               Última: ${ap.ultimaData.split('-').reverse().join('/')} | Próxima: <strong>${prox.toLocaleDateString('pt-BR')}</strong>
               ${ap.obs ? `<br/><em>Obs: ${ap.obs}</em>` : ''}
             </div>
@@ -1009,6 +839,7 @@
     document.getElementById('ap-id').value = '';
     document.getElementById('ap-cliente').value = '';
     document.getElementById('ap-whats').value = '';
+    document.getElementById('ap-perfil').value = '6 meses';
     document.getElementById('ap-ambiente').value = '';
     document.getElementById('ap-marca').value = '';
     document.getElementById('ap-data').value = new Date().toISOString().split('T')[0];
@@ -1023,7 +854,7 @@
     document.getElementById('ap-id').value = ap.id;
     document.getElementById('ap-cliente').value = ap.cliente;
     document.getElementById('ap-whats').value = ap.whats;
-    document.getElementById('ap-perfil').value = ap.perfil;
+    document.getElementById('ap-perfil').value = interpretarPeriodoLocal(ap.perfil).rotulo;
     document.getElementById('ap-ambiente').value = ap.ambiente;
     document.getElementById('ap-marca').value = ap.marca;
     document.getElementById('ap-btus').value = ap.btus;
@@ -1037,11 +868,13 @@
     const cliente = document.getElementById('ap-cliente').value.trim();
     if (!cliente) return alert('Informe o nome do cliente.');
 
+    const perfilDigitado = document.getElementById('ap-perfil').value.trim() || '6 meses';
+
     const obj = {
       id: document.getElementById('ap-id').value || String(Date.now()),
       cliente,
       whats: document.getElementById('ap-whats').value.trim(),
-      perfil: document.getElementById('ap-perfil').value,
+      perfil: perfilDigitado,
       ambiente: document.getElementById('ap-ambiente').value.trim() || 'Ambiente Geral',
       marca: document.getElementById('ap-marca').value.trim() || 'Split',
       btus: document.getElementById('ap-btus').value,
@@ -1108,7 +941,7 @@
     const det = document.getElementById('btu-detalhe').textContent;
     const val = document.getElementById('btu-valor').value;
 
-    let msg = `Olá ${cli}! Segue o dimensionamento técnico realizado pela *${MARCA_FIXA.nome}*:\n\n` +
+    let msg = `Olá ${cli}! Segue o dimensionamento técnico realizado pela *${config.nome}*:\n\n` +
               `❄️ *Aparelho Recomendado:* Split Inverter ${btu}\n` +
               `📐 *Base:* ${det}\n`;
     if (val) msg += `💰 *Investimento Instalação Padrão:* R$ ${parseFloat(val).toFixed(2).replace('.', ',')}\n`;
@@ -1151,21 +984,12 @@
     const obs = document.getElementById('ld-obs').value.trim();
     const checks = Array.from(document.querySelectorAll('#ld-checklist input:checked')).map(c => c.value);
 
-    const logoLaudoHtml = MARCA_FIXA.logo
-      ? `<img src="${MARCA_FIXA.logo}" style="height:52px; width:auto; max-width:130px; object-fit:contain; border-radius:8px; background:#0f172a;" />`
-      : '';
-
-    const subLinha = [MARCA_FIXA.subtitulo, config.cidade, config.tel].filter(Boolean).join(' • ');
-
     const html = `
       <div style="border:2px solid #0284c7; padding:20px; border-radius:10px; font-family:Arial,sans-serif;">
-        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #38bdf8; padding-bottom:10px; margin-bottom:14px;">
-          <div style="display:flex; align-items:center; gap:12px;">
-            ${logoLaudoHtml}
-            <div>
-              <h2 style="margin:0; color:#0369a1;">${MARCA_FIXA.nome}</h2>
-              <div style="font-size:12px; color:#475569;">${subLinha}</div>
-            </div>
+        <div style="display:flex; justify-content:space-between; border-bottom:2px solid #38bdf8; padding-bottom:10px; margin-bottom:14px;">
+          <div>
+            <h2 style="margin:0; color:#0369a1;">${config.nome}</h2>
+            <div style="font-size:12px; color:#475569;">${config.cidade} ${config.tel ? '• ' + config.tel : ''}</div>
           </div>
           <div style="text-align:right;">
             <strong style="color:#0284c7;">LAUDO TÉCNICO DE SERVIÇO</strong><br/>
@@ -1195,7 +1019,7 @@
         ${obs ? `<p style="margin-top:14px; font-size:12px; background:#f0f9ff; padding:10px; border-radius:6px;"><strong>Observações:</strong> ${obs}</p>` : ''}
         <div style="margin-top:26px; text-align:center; font-size:11px; color:#64748b;">
           _____________________________________________<br/>
-          Responsável Técnico — ${MARCA_FIXA.nome}
+          Responsável Técnico — ${config.nome}
         </div>
       </div>
     `;
@@ -1207,7 +1031,7 @@
     const cli = document.getElementById('ld-cliente').value.trim() || 'Cliente';
     const equip = document.getElementById('ld-equip').value.trim() || 'Ar-condicionado';
     const serv = document.getElementById('ld-servico').value;
-    const msg = `Olá ${cli}! Concluímos o atendimento técnico pela *${MARCA_FIXA.nome}*:\n\n` +
+    const msg = `Olá ${cli}! Concluímos o atendimento técnico pela *${config.nome}*:\n\n` +
                 `❄️ *Equipamento:* ${equip}\n` +
                 `🛠️ *Serviço:* ${serv}\n` +
                 `✅ *Status:* Testado e operando dentro dos parâmetros normais.\n\n` +
